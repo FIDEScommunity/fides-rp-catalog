@@ -1,0 +1,55 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:wristband",
+  "relyingParties": [
+    {
+      "id": "wristband-id",
+      "name": "Wristband.ID",
+      "description": "Age and eligibility checks with EUDI Wallets as a service. The merchant asks yes/no questions (age_over_NN, real person, resident in a country); Wristband.ID verifies the PID presentation over OpenID4VP and returns one signed bit per question in a receipt. No personal data is stored or passed on. Accepted end to end with the German EUDI sandbox wallet (SD-JWT VC PID, over 18).",
+      "logo": "https://wristband.id/site/icon.svg",
+      "website": "https://wristband.id",
+      "readiness": "production-pilot",
+      "country": "BG",
+      "interactionMode": "remote",
+      "status": "beta",
+      "sectors": ["retail", "entertainment", "hospitality"],
+      "useCases": ["age-verification"],
+      "vcFormat": ["sd_jwt_vc"],
+      "presentationProtocols": ["OpenID4VP"],
+      "interoperabilityProfiles": ["EUDI Wallet ARF"],
+      "supportedWallets": [
+        { "name": "German National EUDI Wallet (sandbox)", "walletCatalogId": "national-eudi-wallet-germany" }
+      ],
+      "features": ["Age Verification", "Selective Disclosure", "Signed receipts", "Web, iOS and Android SDKs"],
+      "documentation": "https://wristband.id/docs",
+      "acceptedCredentialRefs": [
+        { "credentialCatalogId": "cred:eu:pid" }
+      ],
+      "acceptedCredentials": ["PID"]
+    },
+    {
+      "id": "wristband-fake-night-club",
+      "name": "Fake Night Club (Wristband.ID demo)",
+      "description": "Demo club website: entry for over-18s only, checked with an EUDI Wallet through Wristband.ID. The site learns only whether the guest is over 18. Test data only.",
+      "logo": "https://wristband.id/site/icon.svg",
+      "website": "https://fake-night.club",
+      "readiness": "use-case-demo",
+      "country": "BG",
+      "interactionMode": "remote",
+      "status": "live",
+      "sectors": ["entertainment", "hospitality"],
+      "useCases": ["age-verification"],
+      "vcFormat": ["sd_jwt_vc"],
+      "presentationProtocols": ["OpenID4VP"],
+      "supportedWallets": [
+        { "name": "German National EUDI Wallet (sandbox)", "walletCatalogId": "national-eudi-wallet-germany" }
+      ],
+      "features": ["Age Verification", "Selective Disclosure"],
+      "acceptedCredentialRefs": [
+        { "credentialCatalogId": "cred:eu:pid" }
+      ],
+      "acceptedCredentials": ["PID"]
+    }
+  ],
+  "lastUpdated": "2026-12-02T00:00:00+00:00"
+}
