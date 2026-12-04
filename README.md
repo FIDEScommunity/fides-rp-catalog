@@ -2,6 +2,19 @@
 
 An open catalog of relying parties (verifiers) that accept verifiable credentials, maintained by the FIDES Community.
 
+## Contribute with your AI agent
+
+You can add or edit a relying party yourself, or let your AI coding agent (Cursor, Claude Code, Codex, Copilot) do it and open a pull request.
+
+1. Fork this repository and open it in your agent.
+2. Ask it, for example: *"Read `AGENTS.md` and add or edit a relying party for <your organization>. Validate it and prepare a pull request."*
+3. The agent follows [`AGENTS.md`](AGENTS.md): it edits only `community-catalogs/<slug>/rp-catalog.json`, validates against the schema, and writes the PR description with sources.
+4. A maintainer reviews every pull request before it is merged.
+
+Review what the agent wrote before you submit. You are responsible for the accuracy of the data.
+
+> The organization must already exist in the [Organization Catalog](https://github.com/FIDEScommunity/fides-organization-catalog). Items managed through the FIDES WordPress forms are overwritten on sync, so change those through the form instead.
+
 ## Overview
 
 This repository contains:
