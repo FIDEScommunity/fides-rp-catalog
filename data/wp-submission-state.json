@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "rp",
-  "lastImportAt": "2026-11-13T13:50:27.938Z",
+  "lastImportAt": "2026-12-08T09:48:33.953Z",
   "managedRps": [
     {
       "slug": "espuni",
@@ -22,6 +22,10 @@
     {
       "slug": "pass2rent-by-odifis",
       "rpId": "pass2rent-car-rental-verifier"
+    },
+    {
+      "slug": "reeco",
+      "rpId": "reeco-dpp-verifier"
     },
     {
       "slug": "stelausoftware",

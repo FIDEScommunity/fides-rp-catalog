@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "reeco",
+  "rps": {
+    "reeco-dpp-verifier": {
+      "itemId": "reeco-dpp-verifier",
+      "publishedAt": "2026-12-08 09:48:20"
+    }
+  },
+  "importedAt": "2026-12-08T09:48:33.950Z"
+}

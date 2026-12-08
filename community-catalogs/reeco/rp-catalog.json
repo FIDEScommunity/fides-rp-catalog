@@ -1,0 +1,33 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:reeco",
+  "relyingParties": [
+    {
+      "id": "reeco-dpp-verifier",
+      "name": "Reeco – DPP Contributors Identity Verifier",
+      "description": "Web-based verifier of Reeco (Stefano Cipriani Studio), registered in federation metadata as \"Reeco - identità dei contributori DPP\" (identity of DPP contributors). It is listed in the pre-production environment of the Italian IT-Wallet Federation (IPZS Trust Anchor) and holds the IPZS Trust Mark for openid_credential_verifier (issued 11 November 2026, valid until 10 November 2028). It supports presentations in the SD-JWT VC format (dc+sd-jwt) over a remote web flow, as part of Reeco's textile Digital Product Passport use case.",
+      "logo": "https://reeco.eco/assets/img/reeco-logo.svg",
+      "website": "https://ia.reeco.eco",
+      "readiness": "use-case-demo",
+      "country": "IT",
+      "interactionMode": "remote",
+      "status": "beta",
+      "vcFormat": [
+        "sd_jwt_vc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "documentation": "https://doi.org/10.5281/zenodo.21825740",
+      "media": {
+        "videos": [
+          "https://youtu.be/iTgmqVRT2to"
+        ],
+        "images": [
+          "https://reeco.eco/assets/img/reeco-dpp-cover-v2.webp"
+        ]
+      }
+    }
+  ],
+  "lastUpdated": "2026-12-08T09:48:20+00:00"
+}
