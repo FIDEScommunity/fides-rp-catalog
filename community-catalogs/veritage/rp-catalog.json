@@ -1,0 +1,45 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:veritage",
+  "relyingParties": [
+    {
+      "id": "veritage-relyance",
+      "name": "Veritage Relyance",
+      "description": "Sandbox verifier for the France Identité playground. Relyance requests identity or age from a wallet over OpenID4VP and returns the result to the relying party.",
+      "website": "https://api.playground.france-identite.gouv.fr/veritage/verifier/",
+      "readiness": "technical-demo",
+      "country": "IE",
+      "interactionMode": "remote",
+      "status": "beta",
+      "sectors": [
+        "other"
+      ],
+      "useCases": [
+        "identity-verification",
+        "age-verification"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:eu:pid"
+        },
+        {
+          "credentialCatalogId": "cred:eu:age-verification"
+        }
+      ],
+      "acceptedCredentials": [
+        "EU PID",
+        "Proof of Age"
+      ],
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "documentation": "https://playground.france-identite.gouv.fr/marketplace/verifiers/veritage/",
+      "languages": [
+        "en"
+      ]
+    }
+  ]
+}

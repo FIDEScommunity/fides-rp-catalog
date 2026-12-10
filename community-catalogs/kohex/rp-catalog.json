@@ -1,0 +1,51 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:kohex",
+  "relyingParties": [
+    {
+      "id": "todis",
+      "name": "Todis",
+      "description": "Verifier from Kohex. A merchant or developer asks whether a customer is over 18 or who they are, and Todis checks the wallet proof and returns only that answer.",
+      "website": "https://api.playground.france-identite.gouv.fr/todis/unfold/",
+      "readiness": "technical-demo",
+      "country": "FR",
+      "interactionMode": "remote",
+      "status": "beta",
+      "sectors": [
+        "other"
+      ],
+      "useCases": [
+        "age-verification",
+        "identity-verification"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:eu:pid"
+        },
+        {
+          "credentialCatalogId": "cred:eu:age-verification"
+        }
+      ],
+      "acceptedCredentials": [
+        "EU PID",
+        "Proof of Age"
+      ],
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP",
+        "ISO 18013-7",
+        "W3C Digital Credentials API"
+      ],
+      "interoperabilityProfiles": [
+        "HAIP v1"
+      ],
+      "documentation": "https://playground.france-identite.gouv.fr/marketplace/verifiers/todis/",
+      "languages": [
+        "en"
+      ]
+    }
+  ]
+}

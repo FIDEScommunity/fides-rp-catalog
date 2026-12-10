@@ -73,6 +73,47 @@
         "reader authentication"
       ],
       "documentation": "https://github.com/stelauconseil/mdoc-web-verifier"
+    },
+    {
+      "id": "stelau-playground",
+      "name": "Stelau Playground",
+      "description": "Remote verifier playground for age proof and PID presentation. It includes an OpenID4VP flow with the HAIP profile and an age-verification flow over the Digital Credentials API.",
+      "website": "https://api.playground.france-identite.gouv.fr/france-titres/stelau-playground/",
+      "readiness": "technical-demo",
+      "country": "FR",
+      "interactionMode": "remote",
+      "status": "beta",
+      "sectors": [
+        "other"
+      ],
+      "useCases": [
+        "age-verification",
+        "identity-verification"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:eu:pid"
+        },
+        {
+          "credentialCatalogId": "cred:eu:age-verification"
+        }
+      ],
+      "acceptedCredentials": [
+        "EU PID",
+        "Proof of Age"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP",
+        "ISO 18013-7",
+        "W3C Digital Credentials API"
+      ],
+      "interoperabilityProfiles": [
+        "HAIP v1"
+      ],
+      "documentation": "https://playground.france-identite.gouv.fr/marketplace/verifiers/stelau/",
+      "languages": [
+        "en"
+      ]
     }
   ],
   "lastUpdated": "2026-10-13T14:45:36+00:00"

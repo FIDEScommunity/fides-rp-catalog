@@ -1,0 +1,55 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:xited",
+  "relyingParties": [
+    {
+      "id": "xited-attesto",
+      "name": "Attesto",
+      "description": "Sandbox that lets a business request identity attributes from a European Digital Identity Wallet, and have a payment approved in the wallet. Attesto checks the presentation and returns the verified result.",
+      "website": "https://api.playground.france-identite.gouv.fr/xited/attesto/",
+      "readiness": "technical-demo",
+      "country": "FR",
+      "interactionMode": "both",
+      "status": "beta",
+      "sectors": [
+        "finance"
+      ],
+      "useCases": [
+        "identity-verification",
+        "account-opening",
+        "payment-approval"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:eu:pid"
+        }
+      ],
+      "acceptedCredentials": [
+        "EU PID"
+      ],
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP",
+        "ISO 18013-5",
+        "ISO 18013-7"
+      ],
+      "supportedWallets": [
+        {
+          "name": "France Identité",
+          "walletCatalogId": "france-identite"
+        }
+      ],
+      "documentation": "https://playground.france-identite.gouv.fr/marketplace/verifiers/xited/",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "es"
+      ]
+    }
+  ]
+}
