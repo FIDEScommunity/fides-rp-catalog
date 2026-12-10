@@ -1,0 +1,42 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:spruce",
+  "relyingParties": [
+    {
+      "id": "spruce-mdl-verifier",
+      "name": "Spruce mDL Verification Demo",
+      "description": "Demo that verifies an ISO mobile driving licence. Remote presentation uses OpenID4VP or the Digital Credentials API. In-person presentation uses ISO 18013-5 over Bluetooth LE in the browser.",
+      "website": "https://demo.verify.staging.spruceid.com/",
+      "readiness": "technical-demo",
+      "country": "US",
+      "interactionMode": "both",
+      "status": "beta",
+      "sectors": [
+        "other"
+      ],
+      "useCases": [
+        "mobile-driving-licence-verification"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:iso:mdl"
+        }
+      ],
+      "acceptedCredentials": [
+        "ISO mobile Driving Licence"
+      ],
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP",
+        "ISO 18013-5",
+        "W3C Digital Credentials API"
+      ],
+      "documentation": "https://demo.verify.staging.spruceid.com/",
+      "languages": [
+        "en"
+      ]
+    }
+  ]
+}

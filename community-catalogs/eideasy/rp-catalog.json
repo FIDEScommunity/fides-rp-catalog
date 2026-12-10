@@ -153,6 +153,52 @@
       "languages": [
         "en"
       ]
+    },
+    {
+      "id": "eideasy-driver-onboarding-demo",
+      "name": "Driver onboarding",
+      "description": "Illustrative onboarding for a professional driver. The journey starts with a PID or Photo ID from a wallet, then continues with a mobile driving licence. No employment, account or payment is created.",
+      "website": "https://eudiw-playground.eideasy.com/demos/driver-onboarding/",
+      "readiness": "use-case-demo",
+      "country": "EU",
+      "interactionMode": "remote",
+      "status": "live",
+      "sectors": [
+        "employment",
+        "automotive"
+      ],
+      "useCases": [
+        "driver-onboarding",
+        "identity-verification",
+        "mobile-driving-licence-verification"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:eu:pid"
+        },
+        {
+          "credentialCatalogId": "cred:iso:photoid"
+        },
+        {
+          "credentialCatalogId": "cred:iso:mdl"
+        }
+      ],
+      "acceptedCredentials": [
+        "EU PID",
+        "Photo ID",
+        "ISO mobile Driving Licence"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "features": [
+        "PID or Photo ID before the driving-licence step",
+        "QR code or same-phone wallet link"
+      ],
+      "documentation": "https://eudiw-playground.eideasy.com/industry",
+      "languages": [
+        "en"
+      ]
     }
   ],
   "lastUpdated": "2026-10-15T05:20:00Z"

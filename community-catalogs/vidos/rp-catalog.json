@@ -1,0 +1,57 @@
+{
+  "$schema": "https://fides.community/schemas/rp-catalog/v1",
+  "orgId": "org:vidos",
+  "relyingParties": [
+    {
+      "id": "vidos-eudi-demos",
+      "name": "Vidos EUDI demos",
+      "description": "Demo suite for verifying EUDI Wallet credentials. Live journeys cover age-checked wine purchase, car rental with a mobile driving licence, bank sign-up with a PID, and ticket booking with a delegation credential issued to an agent.",
+      "website": "https://eudi-usecase.demo.vidos.id/",
+      "readiness": "use-case-demo",
+      "country": "IE",
+      "interactionMode": "remote",
+      "status": "beta",
+      "sectors": [
+        "other"
+      ],
+      "useCases": [
+        "age-verification",
+        "car-rental",
+        "account-opening",
+        "delegated-ticket-booking"
+      ],
+      "acceptedCredentialRefs": [
+        {
+          "credentialCatalogId": "cred:eu:pid"
+        },
+        {
+          "credentialCatalogId": "cred:eu:age-verification"
+        },
+        {
+          "credentialCatalogId": "cred:iso:mdl"
+        }
+      ],
+      "acceptedCredentials": [
+        "EU PID",
+        "EU Age Verification Attestation",
+        "ISO mobile Driving Licence"
+      ],
+      "vcFormat": [
+        "mdoc"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "features": [
+        "Wine shop age check",
+        "Car rental with mDL",
+        "Bank sign-up with PID",
+        "Delegation credential issued over OpenID4VCI for ticket booking"
+      ],
+      "documentation": "https://vidos.id/docs/",
+      "languages": [
+        "en"
+      ]
+    }
+  ]
+}
