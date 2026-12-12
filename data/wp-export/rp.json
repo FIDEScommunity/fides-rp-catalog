@@ -1,8 +1,60 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "rp",
-    "generatedAt": "2026-12-08T09:48:20+00:00",
+    "generatedAt": "2026-12-12T18:37:39+00:00",
     "entries": [
+        {
+            "itemId": "codeb-verifier-demos",
+            "slug": "aloaha-limited",
+            "filename": "rp-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/rp-catalog/v1",
+                "orgId": "org:aloaha-limited",
+                "relyingParties": [
+                    {
+                        "id": "codeb-verifier-demos",
+                        "name": "CodeB verifier and signing demos",
+                        "description": "Demo verifier and signing service run by Aloaha Limited in Malta at phone.codeb.io. Made-up websites (a wine shop, a kiosk, a city museum, a parcel locker, a bank account opening, a club entrance, an event door and the Malta Stay Pass story) ask a wallet for credentials with OpenID4VP by QR code and show exactly what arrived, so people can see selective disclosure and over-asking warnings in practice. It accepts SD-JWT VC and ISO mdoc credentials such as a test PID, membership cards, tickets and diplomas from the CodeB test issuer. Results are shown only on the page and deleted after 30 minutes at the latest.\n\nThe same server offers sign-in with a wallet and a signing service for PDF documents: PAdES signatures made with a signature or ID card tapped on the phone, or an advanced electronic signature from the CodeB signing service.\n\nEverything uses test data. The service is not run by or on behalf of any government and it is not certified. Made in Malta by Aloaha Limited.",
+                        "logo": "https://myeudi.app/assets/icons/icon-512.png",
+                        "website": "https://myeudi.app/en/wallet-demos.html",
+                        "readiness": "use-case-demo",
+                        "country": "MT",
+                        "interactionMode": "remote",
+                        "status": "live",
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "supportedWallets": [
+                            {
+                                "name": "CodeB Wallet",
+                                "walletCatalogId": "codeb-wallet"
+                            }
+                        ],
+                        "features": [
+                            "Selective disclosure",
+                            "Age threshold checks",
+                            "Over-asking warning demo",
+                            "Sign-in with a wallet",
+                            "PDF signing (PAdES)",
+                            "Demo cards without an account"
+                        ],
+                        "documentation": "https://myeudi.app/en/developers.html",
+                        "testCredentials": "https://myeudi.app/en/wallet-demos.html"
+                    }
+                ],
+                "lastUpdated": "2026-12-12T18:37:38+00:00"
+            },
+            "publishedAt": "2026-12-12 18:37:38",
+            "updatedAt": "2026-12-12 18:37:38"
+        },
         {
             "itemId": "espuni-age-verification",
             "slug": "espuni",
