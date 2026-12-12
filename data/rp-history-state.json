@@ -1,71 +1,71 @@
 {
   "leeftijd-aantonen": {
     "firstSeenAt": "2026-02-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.107Z"
+    "lastSeenAt": "2026-12-12T18:38:04.752Z"
   },
   "ideeen-voor-uw-buurt": {
     "firstSeenAt": "2026-02-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.107Z"
+    "lastSeenAt": "2026-12-12T18:38:04.752Z"
   },
   "inloggen": {
     "firstSeenAt": "2026-02-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.107Z"
+    "lastSeenAt": "2026-12-12T18:38:04.752Z"
   },
   "geveltuin-aanvragen": {
     "firstSeenAt": "2026-02-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.107Z"
+    "lastSeenAt": "2026-12-12T18:38:04.752Z"
   },
   "overlast-melden": {
     "firstSeenAt": "2026-02-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.107Z"
+    "lastSeenAt": "2026-12-12T18:38:04.752Z"
   },
   "bc-digital-trust-showcase": {
     "firstSeenAt": "2025-01-15T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.127Z"
+    "lastSeenAt": "2026-12-12T18:38:04.771Z"
   },
   "br-car-vc-pilot": {
     "firstSeenAt": "2026-02-18T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.138Z"
+    "lastSeenAt": "2026-12-12T18:38:04.781Z"
   },
   "ca-dmv-mdl-login-opencred": {
     "firstSeenAt": "2026-02-18T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.153Z"
+    "lastSeenAt": "2026-12-12T18:38:04.799Z"
   },
   "eudi-cinema-age-verification": {
     "firstSeenAt": "2026-01-26T22:15:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.201Z"
+    "lastSeenAt": "2026-12-12T18:38:04.853Z"
   },
   "eudi-reference-verifier": {
     "firstSeenAt": "2026-01-26T22:15:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.201Z"
+    "lastSeenAt": "2026-12-12T18:38:04.853Z"
   },
   "eudi-test-relying-party": {
     "firstSeenAt": "2026-01-26T22:15:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.201Z"
+    "lastSeenAt": "2026-12-12T18:38:04.853Z"
   },
   "eudiplo-vineyard-select": {
     "firstSeenAt": "2026-01-26T21:30:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.206Z"
+    "lastSeenAt": "2026-12-12T18:38:04.858Z"
   },
   "eudiplo-nordic-digital-bank": {
     "firstSeenAt": "2026-01-26T21:30:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.206Z"
+    "lastSeenAt": "2026-12-12T18:38:04.858Z"
   },
   "eudiplo-techmarkt-sim-activation": {
     "firstSeenAt": "2026-01-26T21:30:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.206Z"
+    "lastSeenAt": "2026-12-12T18:38:04.858Z"
   },
   "eudiplo-berlin-history-museum": {
     "firstSeenAt": "2026-01-26T21:30:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.206Z"
+    "lastSeenAt": "2026-12-12T18:38:04.858Z"
   },
   "eudiplo-swiftbox-parcel-locker": {
     "firstSeenAt": "2026-01-26T21:30:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.206Z"
+    "lastSeenAt": "2026-12-12T18:38:04.858Z"
   },
   "ewc-rpcentric-signer": {
     "firstSeenAt": "2026-01-07T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.211Z"
+    "lastSeenAt": "2026-12-12T18:38:04.864Z"
   },
   "circulacity-sandbox": {
     "firstSeenAt": "2026-02-03T10:00:00.000Z",
@@ -77,191 +77,191 @@
   },
   "mijnoverheid-sandbox": {
     "firstSeenAt": "2026-02-03T10:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.216Z"
+    "lastSeenAt": "2026-12-12T18:38:04.870Z"
   },
   "hak-rein-vos-notarissen-sandbox": {
     "firstSeenAt": "2026-02-03T10:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.216Z"
+    "lastSeenAt": "2026-12-12T18:38:04.870Z"
   },
   "kvk-frontoffice-sandbox": {
     "firstSeenAt": "2026-02-03T10:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.216Z"
+    "lastSeenAt": "2026-12-12T18:38:04.870Z"
   },
   "google-digital-credentials-demo": {
     "firstSeenAt": "2025-01-15T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.237Z"
+    "lastSeenAt": "2026-12-12T18:38:04.890Z"
   },
   "igrant-open-bank-account-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-bank-login-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-fast-ferries-merchant-payments": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-insurance-policy-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-dcql-credential-query-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-kyc-photoid-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-w3c-digital-credentials-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-photo-id-issuance": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-issue-test-pid": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-issue-test-qesac": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-dcql-trusted-authority-demo": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-esspass-pda1": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-payment-authenticator": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "igrant-payment-bank-led": {
     "firstSeenAt": "2026-02-11T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "lissi-bank-account-demo": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.312Z"
+    "lastSeenAt": "2026-12-12T18:38:04.972Z"
   },
   "lissi-tax-authority-demo": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.312Z"
+    "lastSeenAt": "2026-12-12T18:38:04.972Z"
   },
   "lissi-municipality-demo": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.312Z"
+    "lastSeenAt": "2026-12-12T18:38:04.972Z"
   },
   "lissi-loan-qes-demo": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.312Z"
+    "lastSeenAt": "2026-12-12T18:38:04.972Z"
   },
   "inji-web-verifier": {
     "firstSeenAt": "2026-01-26T16:50:59.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.335Z"
+    "lastSeenAt": "2026-12-12T18:38:04.992Z"
   },
   "nijmegen-mijn-nijmegen-login": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "nijmegen-iit": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "nijmegen-vergoedingenpas": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "nijmegen-busvoordeel": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "nijmegen-meedoenregeling": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "nijmegen-cultureel-erfgoed-pas": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "nijmegen-vergoedingencheck": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "machtigen-bewindvoerder-jansen-bewind": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "machtigen-centraal-machtigingsregister": {
     "firstSeenAt": "2026-01-21T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.350Z"
+    "lastSeenAt": "2026-12-12T18:38:05.008Z"
   },
   "multipaz-verifier": {
     "firstSeenAt": "2025-01-15T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.356Z"
+    "lastSeenAt": "2026-12-12T18:38:05.013Z"
   },
   "mdoc-web-verifier": {
     "firstSeenAt": "2026-01-26T16:46:54.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.402Z"
+    "lastSeenAt": "2026-12-12T18:38:05.057Z"
   },
   "neovo-shop-playground": {
     "firstSeenAt": "2026-04-02T19:50:32.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.345Z"
+    "lastSeenAt": "2026-12-12T18:38:05.002Z"
   },
   "educa-swiyu-demo": {
     "firstSeenAt": "2026-04-03T07:04:14.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.176Z"
+    "lastSeenAt": "2026-12-12T18:38:04.826Z"
   },
   "sbb-swiyu-verifier-showcase": {
     "firstSeenAt": "2026-04-03T06:53:47.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.392Z"
+    "lastSeenAt": "2026-12-12T18:38:05.043Z"
   },
   "swiyu-alphaoffice-demo": {
     "firstSeenAt": "2026-04-03T07:08:55.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.408Z"
+    "lastSeenAt": "2026-12-12T18:38:05.062Z"
   },
   "unchained-swiyu-demo-store": {
     "firstSeenAt": "2026-04-03T06:40:04.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.432Z"
+    "lastSeenAt": "2026-12-12T18:38:05.088Z"
   },
   "air-new-zealand": {
     "firstSeenAt": "2026-04-22T12:25:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.100Z"
+    "lastSeenAt": "2026-12-12T18:38:04.737Z"
   },
   "british-airways": {
     "firstSeenAt": "2026-04-22T12:25:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.143Z"
+    "lastSeenAt": "2026-12-12T18:38:04.787Z"
   },
   "hong-kong-international-airport": {
     "firstSeenAt": "2026-04-22T12:25:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.246Z"
+    "lastSeenAt": "2026-12-12T18:38:04.900Z"
   },
   "bengaluru-international-airport": {
     "firstSeenAt": "2026-04-22T12:25:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.261Z"
+    "lastSeenAt": "2026-12-12T18:38:04.915Z"
   },
   "indigo": {
     "firstSeenAt": "2026-04-22T12:25:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.281Z"
+    "lastSeenAt": "2026-12-12T18:38:04.935Z"
   },
   "japan-airlines": {
     "firstSeenAt": "2026-04-22T12:25:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.296Z"
+    "lastSeenAt": "2026-12-12T18:38:04.950Z"
   },
   "pension-demo-waltid-verifier": {
     "firstSeenAt": "2026-04-28T19:08:05.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.221Z"
+    "lastSeenAt": "2026-12-12T18:38:04.875Z"
   },
   "igrant-verifier-playground": {
     "firstSeenAt": "2026-05-17T23:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.271Z"
+    "lastSeenAt": "2026-12-12T18:38:04.925Z"
   },
   "test": {
     "firstSeenAt": "2026-07-04T07:53:18.742Z",
@@ -269,274 +269,306 @@
   },
   "eduwallet-demo-cv": {
     "firstSeenAt": "2026-07-09T12:55:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.181Z"
+    "lastSeenAt": "2026-12-12T18:38:04.832Z"
   },
   "eduwallet-eduid-verifier": {
     "firstSeenAt": "2026-07-09T12:55:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.181Z"
+    "lastSeenAt": "2026-12-12T18:38:04.832Z"
   },
   "pass2rent-car-rental-verifier": {
     "firstSeenAt": "2026-07-18T21:18:59.710Z",
-    "lastSeenAt": "2026-12-08T09:48:35.361Z"
+    "lastSeenAt": "2026-12-12T18:38:05.019Z"
   },
   "ksid-verifier": {
     "firstSeenAt": "2026-07-27T14:37:49.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.302Z"
+    "lastSeenAt": "2026-12-12T18:38:04.957Z"
   },
   "espuni-age-verification": {
     "firstSeenAt": "2026-07-28T06:58:33.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.196Z"
+    "lastSeenAt": "2026-12-12T18:38:04.847Z"
   },
   "fides-website": {
     "firstSeenAt": "2026-08-13T14:50:03.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.216Z"
+    "lastSeenAt": "2026-12-12T18:38:04.870Z"
   },
   "cexa-aurum": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "cexa-novara": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "cexa-borealis": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "cexa-darkpool": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "vesta-portal": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "verandia-tax-buro": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "verandia-meridian-bank": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "verandia-quickcash": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "demo-verifier-accredited": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "demo-verifier-unaccredited": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "demo-verifier-untrusted": {
     "firstSeenAt": "2026-08-18T06:44:53.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.442Z"
+    "lastSeenAt": "2026-12-12T18:38:05.098Z"
   },
   "uber-rider-verification": {
     "firstSeenAt": "2026-09-16T16:13:34.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.427Z"
+    "lastSeenAt": "2026-12-12T18:38:05.082Z"
   },
   "turo-driver-verification": {
     "firstSeenAt": "2026-09-16T16:16:20.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.422Z"
+    "lastSeenAt": "2026-12-12T18:38:05.077Z"
   },
   "polaris-oid4vp": {
     "firstSeenAt": "2026-10-04T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.307Z"
+    "lastSeenAt": "2026-12-12T18:38:04.962Z"
   },
   "authologic-identity": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.118Z"
+    "lastSeenAt": "2026-12-12T18:38:04.765Z"
   },
   "authologic-bank-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.118Z"
+    "lastSeenAt": "2026-12-12T18:38:04.765Z"
   },
   "authologic-vinoteca-store-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.118Z"
+    "lastSeenAt": "2026-12-12T18:38:04.765Z"
   },
   "datakeen-identity-verification": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.162Z"
+    "lastSeenAt": "2026-12-12T18:38:04.810Z"
   },
   "hovi-omaapteekki-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.256Z"
+    "lastSeenAt": "2026-12-12T18:38:04.909Z"
   },
   "hovi-valko-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.256Z"
+    "lastSeenAt": "2026-12-12T18:38:04.909Z"
   },
   "hovi-nordcap-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.256Z"
+    "lastSeenAt": "2026-12-12T18:38:04.909Z"
   },
   "hovi-vpost-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.256Z"
+    "lastSeenAt": "2026-12-12T18:38:04.909Z"
   },
   "izertis-novabank-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.291Z"
+    "lastSeenAt": "2026-12-12T18:38:04.945Z"
   },
   "lissi-employee-onboarding-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.312Z"
+    "lastSeenAt": "2026-12-12T18:38:04.972Z"
   },
   "lissi-flight-registration-demo": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.312Z"
+    "lastSeenAt": "2026-12-12T18:38:04.972Z"
   },
   "passportreader-digital-identity-verification": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.367Z"
+    "lastSeenAt": "2026-12-12T18:38:05.024Z"
   },
   "patronymus-caller-identity-verification": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.372Z"
+    "lastSeenAt": "2026-12-12T18:38:05.029Z"
   },
   "shareid-eudi-wallet-verification": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.397Z"
+    "lastSeenAt": "2026-12-12T18:38:05.049Z"
   },
   "worldline-digital-identity-hub": {
     "firstSeenAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.456Z"
+    "lastSeenAt": "2026-12-12T18:38:05.121Z"
   },
   "eideasy-roadready-car-rental-demo": {
     "firstSeenAt": "2026-10-15T05:20:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.186Z"
+    "lastSeenAt": "2026-12-12T18:38:04.837Z"
   },
   "eideasy-nova-bank-account-demo": {
     "firstSeenAt": "2026-10-15T05:20:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.186Z"
+    "lastSeenAt": "2026-12-12T18:38:04.837Z"
   },
   "eideasy-afterhours-cinema-demo": {
     "firstSeenAt": "2026-10-15T05:20:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.186Z"
+    "lastSeenAt": "2026-12-12T18:38:04.837Z"
   },
   "blokverse-maenada-playground": {
     "firstSeenAt": "2026-10-20T07:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.133Z"
+    "lastSeenAt": "2026-12-12T18:38:04.776Z"
   },
   "moza-wallet-login-test": {
     "firstSeenAt": "2026-11-03T09:42:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.147Z"
+    "lastSeenAt": "2026-12-12T18:38:04.792Z"
   },
   "eudi-wallet-gateway": {
     "firstSeenAt": "2026-11-13T13:50:04.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.266Z"
+    "lastSeenAt": "2026-12-12T18:38:04.920Z"
   },
   "waltid-demo-verifier": {
     "firstSeenAt": "2026-11-09T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.451Z"
+    "lastSeenAt": "2026-12-12T18:38:05.116Z"
   },
   "accurey-pid-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.094Z"
+    "lastSeenAt": "2026-12-12T18:38:04.732Z"
   },
   "paradym-playground": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.112Z"
+    "lastSeenAt": "2026-12-12T18:38:04.757Z"
   },
   "credenco-france-playground": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.157Z"
+    "lastSeenAt": "2026-12-12T18:38:04.804Z"
   },
   "dewa-verify": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.167Z"
+    "lastSeenAt": "2026-12-12T18:38:04.815Z"
   },
   "docaposte-demo-portal": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.171Z"
+    "lastSeenAt": "2026-12-12T18:38:04.821Z"
   },
   "entrust-eudi-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.191Z"
+    "lastSeenAt": "2026-12-12T18:38:04.842Z"
   },
   "fortid-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.226Z"
+    "lastSeenAt": "2026-12-12T18:38:04.880Z"
   },
   "france-identite-dc-api-verifier": {
     "firstSeenAt": "2026-11-24T13:28:41.988Z",
-    "lastSeenAt": "2026-12-08T09:48:35.231Z"
+    "lastSeenAt": "2026-12-12T18:38:04.885Z"
   },
   "hashid-hidcap-verifier": {
     "firstSeenAt": "2026-11-24T13:28:42.005Z",
-    "lastSeenAt": "2026-12-08T09:48:35.241Z"
+    "lastSeenAt": "2026-12-12T18:38:04.894Z"
   },
   "hopae-playground-verifier": {
     "firstSeenAt": "2026-11-24T13:28:41.988Z",
-    "lastSeenAt": "2026-12-08T09:48:35.251Z"
+    "lastSeenAt": "2026-12-12T18:38:04.904Z"
   },
   "ingroupe-aptitude-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.276Z"
+    "lastSeenAt": "2026-12-12T18:38:04.930Z"
   },
   "infocert-conformance-playground": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.286Z"
+    "lastSeenAt": "2026-12-12T18:38:04.940Z"
   },
   "lutraid-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.317Z"
+    "lastSeenAt": "2026-12-12T18:38:04.977Z"
   },
   "magellan-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.323Z"
+    "lastSeenAt": "2026-12-12T18:38:04.981Z"
   },
   "meeco-svx-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.328Z"
+    "lastSeenAt": "2026-12-12T18:38:04.987Z"
   },
   "namirial-eudi-unfold-playground": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.340Z"
+    "lastSeenAt": "2026-12-12T18:38:04.996Z"
   },
   "procivis-playground": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.377Z"
+    "lastSeenAt": "2026-12-12T18:38:05.033Z"
   },
   "reeco-dpp-verifier": {
     "firstSeenAt": "2026-12-08T09:48:20.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.387Z"
+    "lastSeenAt": "2026-12-12T18:38:05.038Z"
   },
   "thales-verification-portal": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.412Z"
+    "lastSeenAt": "2026-12-12T18:38:05.067Z"
   },
   "toppan-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.417Z"
+    "lastSeenAt": "2026-12-12T18:38:05.072Z"
   },
   "toppan-proximity-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.417Z"
+    "lastSeenAt": "2026-12-12T18:38:05.072Z"
   },
   "verid-playground": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.436Z"
+    "lastSeenAt": "2026-12-12T18:38:05.092Z"
   },
   "verifiables-verifier": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.446Z"
+    "lastSeenAt": "2026-12-12T18:38:05.102Z"
   },
   "waltid-demo-portal": {
     "firstSeenAt": "2026-11-23T18:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.451Z"
+    "lastSeenAt": "2026-12-12T18:38:05.116Z"
   },
   "wristband-id": {
     "firstSeenAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.460Z"
+    "lastSeenAt": "2026-12-12T18:38:05.125Z"
   },
   "wristband-fake-night-club": {
     "firstSeenAt": "2026-12-02T00:00:00.000Z",
-    "lastSeenAt": "2026-12-08T09:48:35.460Z"
+    "lastSeenAt": "2026-12-12T18:38:05.125Z"
+  },
+  "codeb-verifier-demos": {
+    "firstSeenAt": "2026-12-12T18:37:38.000Z",
+    "lastSeenAt": "2026-12-12T18:38:04.747Z"
+  },
+  "eideasy-driver-onboarding-demo": {
+    "firstSeenAt": "2026-10-15T05:20:00.000Z",
+    "lastSeenAt": "2026-12-12T18:38:04.837Z"
+  },
+  "todis": {
+    "firstSeenAt": "2026-12-10T06:55:20.000Z",
+    "lastSeenAt": "2026-12-12T18:38:04.967Z"
+  },
+  "spruce-mdl-verifier": {
+    "firstSeenAt": "2026-12-10T07:20:59.000Z",
+    "lastSeenAt": "2026-12-12T18:38:05.053Z"
+  },
+  "stelau-playground": {
+    "firstSeenAt": "2026-10-13T14:45:36.000Z",
+    "lastSeenAt": "2026-12-12T18:38:05.057Z"
+  },
+  "veritage-relyance": {
+    "firstSeenAt": "2026-12-10T06:55:20.000Z",
+    "lastSeenAt": "2026-12-12T18:38:05.107Z"
+  },
+  "vidos-eudi-demos": {
+    "firstSeenAt": "2026-12-10T07:20:59.000Z",
+    "lastSeenAt": "2026-12-12T18:38:05.111Z"
+  },
+  "xited-attesto": {
+    "firstSeenAt": "2026-12-10T06:55:20.000Z",
+    "lastSeenAt": "2026-12-12T18:38:05.129Z"
   }
 }

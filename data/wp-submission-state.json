@@ -1,8 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "rp",
-  "lastImportAt": "2026-12-08T09:48:33.953Z",
+  "lastImportAt": "2026-12-12T18:38:03.391Z",
   "managedRps": [
+    {
+      "slug": "aloaha-limited",
+      "rpId": "codeb-verifier-demos"
+    },
     {
       "slug": "espuni",
       "rpId": "espuni-age-verification"
