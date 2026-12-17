@@ -219,3 +219,35 @@ test('rpFromEntry prefers embedded RP id over itemId metadata', () => {
   const rp = mergeRpIntoCatalog(null, entry).relyingParties?.[0];
   assert.equal(rp?.id, 'embedded-id');
 });
+
+test('mergeRpIntoCatalog percent-encodes unicode http URLs', () => {
+  const entry: WpExportEntry = {
+    itemId: 'example-rp',
+    slug: 'acme',
+    filename: 'rp-catalog.json',
+    source: 'wordpress',
+    document: {
+      orgId: 'org:acme',
+      relyingParties: [{
+        id: 'example-rp',
+        name: 'Example',
+        description: 'Verifier \u2013 demo',
+        website: 'https://example.test',
+        media: {
+          images: ['https://fides.community/app/uploads/2026/12/FIDES-catalog-media-\u2013-rp.png'],
+        },
+      }],
+    },
+  };
+  const rp = mergeRpIntoCatalog(null, entry).relyingParties?.[0] as {
+    description: string;
+    website: string;
+    media: { images: string[] };
+  };
+  assert.equal(rp.description, 'Verifier \u2013 demo');
+  assert.equal(rp.website, 'https://example.test');
+  assert.equal(
+    rp.media.images[0],
+    'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-rp.png',
+  );
+});
