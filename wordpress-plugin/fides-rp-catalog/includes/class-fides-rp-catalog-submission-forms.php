@@ -36,18 +36,76 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
         /**
          * @param string $mode create|update.
          */
+        private static function ui(string $text): string {
+            return class_exists('Fides_RP_Design') ? Fides_RP_Design::translated($text) : $text;
+        }
+
+        /**
+         * @param array<string, mixed> $map
+         * @return array<string, mixed>
+         */
+        private static function translate_leaves(array $map): array {
+            $out = array();
+            foreach ($map as $key => $value) {
+                if (is_string($value)) {
+                    $out[ $key ] = self::ui($value);
+                } elseif (is_array($value)) {
+                    $out[ $key ] = self::translate_leaves($value);
+                } else {
+                    $out[ $key ] = $value;
+                }
+            }
+            return $out;
+        }
+
+        /** @return array<string, string> */
+        private static function form_ui(): array {
+            $strings = array(
+                'Breadcrumb', 'Ecosystem Explorer', 'Relying Parties', 'Contact email *',
+                'Your WordPress profile must have a valid email address before you can submit.',
+                'Organization *', 'Start typing organization name…', 'Organization:', 'Choose different',
+                'Relying party name *', 'RP id *', 'Readiness *', 'Country *', 'Interaction mode *', 'Status',
+                'Description', 'Brief description of the verifier and its use case.',
+                'Maximum %s characters in the published catalog description.', '%s / %s characters',
+                'Logo URL', 'Website', 'Cover images', 'Demo videos', 'Presentation protocols', 'Interop profiles',
+                'Features', 'Documentation', 'Test credentials', 'API endpoint', 'Find a relying party',
+                'Find the relying party you want to update. You can review its current catalog information before submitting your proposal.',
+                'Find relying party *', 'Start typing…', 'Search results', 'Editing', 'View current listing',
+                'Back to Relying Parties',
+                '(opens in a new tab)', 'Adding and updating a relying party works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.',
+                'Overview', 'Media', 'Protocols & credentials', 'Links & documentation', 'Fields marked * are required.',
+                'I confirm this information may be published *', 'Cancel', 'Submit update proposal', 'Submit relying party',
+                'Add', 'Remove', 'Remove image', 'Remove video', 'Upload', 'Uploading…', 'Image uploaded.',
+                'Image upload failed.', 'Image upload failed due to a network error.', 'Upload succeeded but no URL was returned.',
+                'Missing API configuration.', 'Search by name…', 'Select', 'Unnamed', 'Supported wallets',
+                'Accepted credentials',                 'Select an organization.', 'Name is required.', 'Select a readiness level.',
+                'Select a country.', 'Select an interaction mode.', 'Invalid relying party id.',
+                'Loading relying party details…', 'Enter a valid RP id.',
+                'Could not load relying party details.',
+                'Could not load relying party details due to a network error.',
+                'Your WordPress profile must have a valid email address before submitting.',
+                'Description must be at most %s characters.', 'Invalid submission target.',
+                'Submitting…', 'Submission failed.', 'Submission failed due to a network error.',
+            );
+            $out = array();
+            foreach ($strings as $string) {
+                $out[ $string ] = self::ui($string);
+            }
+            return $out;
+        }
+
         private static function section_intro_for_mode($mode): string {
             if ($mode === 'update') {
-                return __('Search for your relying party, then review and edit the fields below.', 'fides-rp-catalog');
+                return self::ui('Search for your relying party, then review and edit the fields below.');
             }
-            return __('Select the organization, then enter the relying party details for the FIDES RP Catalog.', 'fides-rp-catalog');
+            return self::ui('Select the organization, then enter the relying party details for the FIDES RP Catalog.');
         }
 
         /** @var array<string, string> */
         const FIELD_HELP = array(
             'orgSearch'                => 'Search the organization catalog and select the provider for this relying party.',
             'rpSearch'                 => 'Search by relying party name or id, then select the correct entry.',
-            'id'                       => 'Stable catalog id (lowercase, hyphens). Used in deep links (?rp=…).',
+            'id'                       => 'Stable catalog id (lowercase, hyphens). Used in the detail address /relying-party/{id}/. Older links that use ?rp= still open the same record.',
             'name'                     => 'Display name of the relying party service or website.',
             'description'              => 'Brief description of the verifier and its use case. Shown on the public catalog detail page (max 2,000 characters).',
             'readiness'                => 'Maturity of the deployment (demo, pilot, or production).',
@@ -133,21 +191,40 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
         private static function render_form_shortcode($mode, array $extra = array()): string {
             if (! class_exists('Fides_Catalog_Submission_Registry')
                 || ! Fides_Catalog_Submission_Registry::exists('rp')) {
-                return '<div class="fides-use-case-card"><p>' . esc_html__(
-                    'Relying party submissions are unavailable (missing submission core or adapter).',
-                    'fides-rp-catalog'
-                ) . '</p></div>';
+                return '<div class="fides-use-case-card"><p>' . esc_html(self::ui(
+                    'Relying party submissions are unavailable (missing submission core or adapter).'
+                )) . '</p></div>';
             }
 
             if (! is_user_logged_in()) {
                 wp_enqueue_style('fides-rp-form');
-                $login_url = self::form_login_url();
-                return sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-org-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit relying party catalog changes.', 'fides-rp-catalog'),
-                    esc_url($login_url),
-                    esc_html__('Sign in to continue', 'fides-rp-catalog')
-                );
+                if (wp_style_is('fides-design-system', 'registered')) {
+                    wp_enqueue_style('fides-design-system');
+                }
+                $overview = class_exists('Fides_RP_Design')
+                    ? Fides_RP_Design::listing_url()
+                    : home_url('/fides-design-pilot/relying-parties/');
+                $explorer = class_exists('Fides_DS_Site_Shell')
+                    ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
+                    : home_url('/ecosystem-explorer/');
+                $title    = $mode === 'update'
+                    ? self::ui('Update relying party')
+                    : self::ui('Add a relying party');
+                $crumbs   = class_exists('Fides_DS_Page_Header')
+                    ? Fides_DS_Page_Header::crumbs(array(
+                        array('label' => self::ui('Ecosystem Explorer'), 'url' => $explorer),
+                        array('label' => self::ui('Relying Parties'), 'url' => $overview),
+                        array('label' => $title, 'url' => ''),
+                    ), 'fides-cx-crumbs fides-cxf-crumbs')
+                    : '';
+                return $crumbs
+                    . '<div class="fides-use-case-card fides-cxf-signin">'
+                    . '<p class="fides-cxf-back"><a href="' . esc_url($overview) . '"><span aria-hidden="true">←</span> ' . esc_html(self::ui('Back to Relying Parties')) . '</a></p>'
+                    . '<h1 class="fides-cxf-intro__title">' . esc_html($title) . '</h1>'
+                    . '<p>' . esc_html(self::ui('You must be signed in to submit relying party catalog changes.')) . '</p>'
+                    . '<p><a class="fides-rp-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html(self::ui('Sign in to continue')) . '</a></p>'
+                    . '<p><a class="fides-cxf-cancel" href="' . esc_url($overview) . '">' . esc_html(self::ui('Cancel')) . '</a></p>'
+                    . '</div>';
             }
 
             $user = wp_get_current_user();
@@ -163,17 +240,25 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
                     (int) $user->ID,
                     is_array($existing) ? $existing : null
                 )) {
-                    return '<div class="fides-use-case-card"><p>' . esc_html__(
-                        'This relying party belongs to a Pro organization. Only the linked owner or a site administrator can suggest updates.',
-                        'fides-rp-catalog'
-                    ) . '</p></div>';
+                    return '<div class="fides-use-case-card"><p>' . esc_html(self::ui(
+                        'This relying party belongs to a Pro organization. Only the linked owner or a site administrator can suggest updates.'
+                    )) . '</p></div>';
                 }
             }
 
             wp_enqueue_style('fides-rp-form');
             wp_enqueue_script('fides-rp-form');
+            if (wp_style_is('fides-design-system', 'registered')) {
+                wp_enqueue_style('fides-design-system');
+            }
 
             $plugin_url = plugin_dir_url(dirname(__FILE__));
+            $overview   = class_exists('Fides_RP_Design')
+                ? Fides_RP_Design::listing_url()
+                : home_url('/fides-design-pilot/relying-parties/');
+            $explorer   = class_exists('Fides_DS_Site_Shell')
+                ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
+                : home_url('/ecosystem-explorer/');
             $config     = array_merge(
                 array(
                     'mode'                  => $mode === 'update' ? 'update' : 'create',
@@ -187,11 +272,23 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
                         ? Fides_RP_Catalog_Submission_Adapter::form_enums()
                         : array(),
                     'enumLabels'            => class_exists('Fides_RP_Catalog_Submission_Adapter')
-                        ? Fides_RP_Catalog_Submission_Adapter::form_enum_labels()
+                        ? self::translate_leaves(Fides_RP_Catalog_Submission_Adapter::form_enum_labels())
                         : array(),
-                    'fieldHelp'             => self::FIELD_HELP,
+                    'fieldHelp'             => self::translate_leaves(self::FIELD_HELP),
                     'sectionIntro'          => self::section_intro_for_mode($mode),
+                    'ui'                    => self::form_ui(),
+                    'numberLocale'          => class_exists('Fides_RP_Design') && Fides_RP_Design::is_dutch() ? 'nl-NL' : 'en-US',
                     'preselectRpId'         => '',
+                    'overviewUrl'           => esc_url_raw($overview),
+                    'explorerUrl'           => esc_url_raw($explorer),
+                    'backHref'              => esc_url_raw($overview),
+                    'recordUrlBase'         => esc_url_raw(home_url(class_exists('Fides_RP_Design') ? Fides_RP_Design::DETAIL_PATH : '/relying-party/')),
+                    'pageTitle'             => $mode === 'update'
+                        ? self::ui('Update relying party')
+                        : self::ui('Add a relying party'),
+                    'pageLead'              => $mode === 'update'
+                        ? self::ui('Propose changes to an existing catalog listing. Every change is reviewed before publication.')
+                        : self::ui('Submit a new relying party for review before it appears in the catalog.'),
                     'v2Limits'              => class_exists('Fides_RP_Catalog_Media_Normalizer')
                         ? Fides_RP_Catalog_Media_Normalizer::limits_for_form()
                         : array('mediaVideos' => 3, 'mediaImages' => 10),
@@ -206,7 +303,7 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
             );
 
             $root_id = $mode === 'update' ? 'fides-rp-update-form-root' : 'fides-rp-submit-form-root';
-            return '<div id="' . esc_attr($root_id) . '" class="fides-rp-submission-root fides-org-submission-root"></div>';
+            return '<div id="' . esc_attr($root_id) . '" class="fides-rp-submission-root fides-org-submission-root fides-cxf fides-cxf--' . esc_attr($mode === 'update' ? 'update' : 'create') . '"></div>';
         }
 
         public static function form_login_url(): string {

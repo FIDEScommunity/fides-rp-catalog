@@ -25,9 +25,14 @@ require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-catalog-ssr.
 require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-catalog-media-normalizer.php';
 require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-catalog-submission-adapter.php';
 require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-catalog-submission-forms.php';
+require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-design.php';
+require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-overview.php';
+require_once FIDES_RP_CATALOG_PLUGIN_DIR . 'includes/class-fides-rp-detail-page.php';
 Fides_RP_Catalog_SSR::bootstrap();
 Fides_RP_Catalog_Submission_Adapter::bootstrap();
 Fides_RP_Catalog_Submission_Forms::bootstrap();
+Fides_RP_Design::bootstrap();
+Fides_RP_Detail_Page::bootstrap();
 
 /**
  * Resolve the public RP update form URL (option or default path).
@@ -224,7 +229,7 @@ function fides_rp_catalog_should_enqueue_assets() {
  * @return string[]
  */
 function fides_rp_catalog_query_vars($vars) {
-    foreach (array('theme', 'profile', 'sector', 'rps', 'country', 'rp', 'catalog_page') as $q) {
+    foreach (array('theme', 'profile', 'sector', 'rps', 'country', 'rp', 'catalog_page', 'fides_rp_share') as $q) {
         $vars[] = $q;
     }
     return $vars;
@@ -237,7 +242,53 @@ add_filter('query_vars', 'fides_rp_catalog_query_vars');
  * @param string|false $redirect_url Computed canonical URL, or false.
  * @return string|false
  */
+function fides_rp_catalog_rewrites(): void {
+    if (! class_exists('Fides_RP_Design') || Fides_RP_Design::detail_page_id() < 1) {
+        return;
+    }
+    add_rewrite_rule('^relying-party/([^/]+)/?$', 'index.php?fides_rp_share=1&rp=$matches[1]', 'top');
+}
+add_action('init', 'fides_rp_catalog_rewrites', 6);
+
+add_filter('fides_catalog_detail_url_for', static function ($url, $type, $item) {
+    if ($type === 'rp' && is_array($item) && ! empty($item['id']) && class_exists('Fides_RP_Design')) {
+        return Fides_RP_Design::detail_url((string) $item['id']);
+    }
+    return $url;
+}, 10, 3);
+
+function fides_rp_catalog_map_share_request(array $query_vars): array {
+    if (empty($query_vars['fides_rp_share']) || empty($query_vars['rp'])) {
+        return $query_vars;
+    }
+    unset($query_vars['fides_rp_share'], $query_vars['pagename'], $query_vars['name']);
+    $detail_page = class_exists('Fides_RP_Design') ? Fides_RP_Design::detail_page_id() : 0;
+    if ($detail_page > 0) {
+        $query_vars['page_id'] = $detail_page;
+    } else {
+        $query_vars['error'] = '404';
+    }
+    return $query_vars;
+}
+add_filter('request', 'fides_rp_catalog_map_share_request');
+
+function fides_rp_catalog_maybe_flush_share_rewrites(): void {
+    if (get_option('fides_rp_catalog_share_rewrite') === '1') {
+        return;
+    }
+    if (! class_exists('Fides_RP_Design') || Fides_RP_Design::detail_page_id() < 1) {
+        return;
+    }
+    fides_rp_catalog_rewrites();
+    flush_rewrite_rules(false);
+    update_option('fides_rp_catalog_share_rewrite', '1', true);
+}
+add_action('init', 'fides_rp_catalog_maybe_flush_share_rewrites', 20);
+
 function fides_rp_catalog_preserve_redirect_canonical($redirect_url) {
+    if (class_exists('Fides_RP_Design') && Fides_RP_Design::is_detail_route()) {
+        return false;
+    }
     $keys = array('theme', 'profile', 'sector', 'rps', 'country', 'rp', 'catalog_page');
     foreach ($keys as $key) {
         if (isset($_GET[$key]) && (string) $_GET[$key] !== '') {
@@ -269,7 +320,28 @@ function fides_rp_catalog_shortcode($atts) {
         'columns' => '3',
         'theme' => 'dark',
         'taxonomy_theme' => '',
+        'design' => '',
+        'title' => '',
+        'intro' => '',
+        'add_url' => '',
+        'update_url' => '',
     ), $atts, 'fides_rp_catalog');
+
+    if ($atts['design'] === 'pilot'
+        && class_exists('Fides_RP_Design')
+        && Fides_RP_Design::available()) {
+        Fides_RP_Design::enqueue();
+        if (has_action('fides_assistant_enqueue_headless') !== false) {
+            do_action('fides_assistant_enqueue_headless');
+        }
+        return Fides_RP_Overview::render(array(
+            'title'      => (string) $atts['title'],
+            'intro'      => (string) $atts['intro'],
+            'add_url'    => (string) $atts['add_url'],
+            'update_url' => (string) $atts['update_url'],
+            'content'    => '',
+        ));
+    }
 
     // Sanitize attributes
     $type = sanitize_text_field($atts['type']);
