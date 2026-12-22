@@ -542,7 +542,13 @@ final class Fides_RP_Detail_Page {
         }
         $profiles = array();
         foreach (Fides_RP_Design::strings($item, 'interoperabilityProfiles') as $profile) {
-            $profiles[] = Fides_RP_Design::term_html($profile, $profile);
+            // Links to the comparison when the Interop Profiles plugin knows the profile.
+            $linked = '';
+            if (function_exists('fides_interop_profile_value_html')) {
+                $match  = Fides_RP_Design::vocabulary_entry($profile);
+                $linked = fides_interop_profile_value_html($profile, $profile, (string) ($match['key'] ?? ''), (array) ($match['entry'] ?? array()));
+            }
+            $profiles[] = $linked !== '' ? $linked : Fides_RP_Design::term_html($profile, $profile);
         }
         $rows = array(
             array('label' => self::term('VC format', 'credentialFormat'), 'value' => $formats ? implode(', ', $formats) : esc_html(self::tx(self::NOT_PROVIDED))),
