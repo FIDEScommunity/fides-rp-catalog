@@ -265,6 +265,12 @@
     },
     "W3C Verifiable Credentials Status List v2021": {
       "description": "Standard status list format for checking revocation and suspension of W3C credentials."
+    },
+    "ecosystem": {
+      "description": "A broad interoperability or policy context a credential type is associated with (for example the EUDI Wallet ecosystem, UN/CEFACT trade data, or Gaia-X). Used to discover credentials that fit a given stack or programme."
+    },
+    "credentialTheme": {
+      "description": "Cross-sector use-case themes for discovering credential types (for example identity, payments, or trade documents). Themes complement sector and ecosystem tags and describe why a credential might be used, not only which industry it belongs to."
     }
   }
 }
