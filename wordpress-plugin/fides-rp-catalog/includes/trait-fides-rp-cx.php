@@ -85,7 +85,7 @@ trait Fides_RP_CX {
     public static function bootstrap_cx(): void {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 24);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 25);
-        add_action('template_redirect', array(__CLASS__, 'redirect_old_listing_path'), 4);
+        add_action('wp', array(__CLASS__, 'redirect_old_listing_path'), 0); // Before Yoast's attachment redirect.
         add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
         add_action('template_redirect', array(__CLASS__, 'prepare_canonical'), 20);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 20, 2);
