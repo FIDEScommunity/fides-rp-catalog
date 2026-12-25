@@ -752,7 +752,25 @@
     });
   }
 
+  /* Old deep links used the fragment (#rp-id) to open a relying party. The server never sees it, so hand a known id to ?rp=. */
+  function followHashLink(root) {
+    var id = window.location.hash.slice(1);
+    if (!/^[a-z0-9-]+$/.test(id) || new URLSearchParams(window.location.search).get("rp")) return;
+    var known = false;
+    try {
+      known = JSON.parse(root.querySelector("[data-cx-index]").textContent).items.some(function (values) {
+        return values._.id === id;
+      });
+    } catch (e) { return; }
+    if (!known) return;
+    var url = new URL(window.location.href);
+    url.searchParams.set("rp", id);
+    url.hash = "";
+    window.location.replace(url.toString());
+  }
+
   onReady(function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".fides-cx[data-cx-overview]"), followHashLink);
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx[data-cx-overview]"), initOverview);
     initDetailTabs();
   });

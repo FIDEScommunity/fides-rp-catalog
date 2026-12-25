@@ -18,6 +18,8 @@ Relying party catalog with search, filters, and optional SSR/SEO via fides-commu
 * The old /community-tools/relying-party-catalog/ address redirects to the overview, and record addresses without a trailing slash redirect.
 * The record helper page stays out of search results and sitemaps.
 * Requires fides-community-tools-tiles 1.13.79 or newer for the pilot views.
+* Keep old #id deep links and old ?sector= values working.
+* Keep the sign-in and small-screen notices on the content margin.
 
 = 2.9.6 =
 * Interop profile names on the relying party detail page link to Interop Profiles when that plugin is active.

@@ -327,6 +327,13 @@ trait Fides_RP_CX {
         );
     }
 
+    /** Sector values that ?sector= links used before the current sector codes (same map as the classic catalog). */
+    private const LEGACY_SECTOR_PARAMS = array(
+        'government' => 'public_sector', 'travel' => 'mobility', 'hospitality' => 'retail', 'employment' => 'digital',
+        'telecom' => 'digital', 'utilities' => 'energy', 'insurance' => 'finance', 'real-estate' => 'construction',
+        'automotive' => 'mobility', 'entertainment' => 'retail', 'other' => 'digital',
+    );
+
     public static function requested_state(): array {
         $state = self::default_state();
         // phpcs:disable WordPress.Security.NonceVerification.Recommended
@@ -380,6 +387,10 @@ trait Fides_RP_CX {
                 }
                 if (in_array($group, array('added', 'video', 'official'), true) && ($value === '1' || $value === 'true' || $value === 'yes' || $value === '30')) {
                     return $group === 'added' ? '30' : 'yes';
+                }
+                if ($group === 'sector') {
+                    $value = strtolower($value);
+                    return self::LEGACY_SECTOR_PARAMS[ $value ] ?? $value;
                 }
                 return $value;
             }, $raw), static function ($value) {
