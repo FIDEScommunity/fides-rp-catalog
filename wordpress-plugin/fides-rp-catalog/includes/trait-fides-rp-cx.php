@@ -1108,8 +1108,12 @@ trait Fides_RP_CX {
     public static function redirect_old_listing_path(): void {
         $request = (string) wp_unslash($_SERVER['REQUEST_URI'] ?? '');
         $path    = (string) wp_parse_url($request, PHP_URL_PATH);
-        if (! preg_match('#(^|/)community-tools/relying-party-catalog/?$#', $path)
-            || get_page_by_path('community-tools/relying-party-catalog')) {
+        if (! preg_match('#(^|/)community-tools/relying-party-catalog/?$#', $path)) {
+            return;
+        }
+        // get_page_by_path() also returns attachments; only a published page keeps the address.
+        $page = get_page_by_path('community-tools/relying-party-catalog');
+        if ($page instanceof WP_Post && $page->post_type === 'page' && $page->post_status === 'publish') {
             return;
         }
         $target = self::listing_url();
