@@ -19,6 +19,7 @@ Relying party catalog with search, filters, and optional SSR/SEO via fides-commu
 * The record helper page stays out of search results and sitemaps.
 * Requires fides-community-tools-tiles 1.13.79 or newer for the pilot views.
 * Keep old #id deep links and old ?sector= values working.
+* Open the overview, not a 404, for ?rp=org:… links from use-case records.
 * Keep the sign-in and small-screen notices on the content margin.
 
 = 2.9.6 =

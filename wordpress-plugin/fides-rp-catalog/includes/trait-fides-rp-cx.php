@@ -1175,6 +1175,11 @@ trait Fides_RP_CX {
         }
         $item = $id !== '' ? self::find($id) : null;
         if ($item === null) {
+            // Use-case records link an organization as ?rp=org:…; keep showing the overview for those, as before.
+            if ($from_query && strpos($id, 'org:') === 0) {
+                wp_safe_redirect(self::listing_url(), 302);
+                exit;
+            }
             if ($from_query && $id !== '') {
                 status_header(404);
                 nocache_headers();
