@@ -15,6 +15,7 @@ Relying party catalog with search, filters, and optional SSR/SEO via fides-commu
 * Form section titles are H2.
 * Related use cases, issuers and Learn links only point to pages that exist on this site.
 * The pilot overview shows the enclosed introduction of the shortcode.
+* The old /community-tools/relying-party-catalog/ address redirects to the overview, and record addresses without a trailing slash redirect.
 * The record helper page stays out of search results and sitemaps.
 * Requires fides-community-tools-tiles 1.13.79 or newer for the pilot views.
 

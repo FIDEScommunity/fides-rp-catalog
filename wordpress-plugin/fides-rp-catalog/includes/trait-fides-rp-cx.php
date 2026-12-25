@@ -85,6 +85,7 @@ trait Fides_RP_CX {
     public static function bootstrap_cx(): void {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 24);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 25);
+        add_action('template_redirect', array(__CLASS__, 'redirect_old_listing_path'), 4);
         add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
         add_action('template_redirect', array(__CLASS__, 'prepare_canonical'), 20);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 20, 2);
@@ -1100,6 +1101,23 @@ trait Fides_RP_CX {
         return (bool) preg_match('#(^|/)relying-party/[^/]+/?$#', $path);
     }
 
+    /**
+     * The earlier /community-tools/ address has no page any more; WordPress would guess an image there.
+     * Send it, with its query, to the listing. ?rp= then continues to the record.
+     */
+    public static function redirect_old_listing_path(): void {
+        $request = (string) wp_unslash($_SERVER['REQUEST_URI'] ?? '');
+        $path    = (string) wp_parse_url($request, PHP_URL_PATH);
+        if (! preg_match('#(^|/)community-tools/relying-party-catalog/?$#', $path)
+            || get_page_by_path('community-tools/relying-party-catalog')) {
+            return;
+        }
+        $target = self::listing_url();
+        $query  = (string) wp_parse_url($request, PHP_URL_QUERY);
+        wp_safe_redirect($query !== '' ? $target . '?' . $query : $target, 301);
+        exit;
+    }
+
     public static function redirect_to_detail_route(): void {
         if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || is_feed()) {
             return;
@@ -1121,6 +1139,11 @@ trait Fides_RP_CX {
                 status_header(404);
                 nocache_headers();
                 return;
+            }
+            $path = (string) wp_parse_url((string) wp_unslash($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+            if ($path !== '' && substr($path, -1) !== '/') {
+                wp_safe_redirect(self::detail_url((string) $item['id']), 301);
+                exit;
             }
             return;
         }
