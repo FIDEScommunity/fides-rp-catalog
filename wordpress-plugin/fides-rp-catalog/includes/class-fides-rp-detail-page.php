@@ -179,6 +179,7 @@ final class Fides_RP_Detail_Page {
 
       <?php echo self::use_cases_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
+      <?php if (Fides_RP_Design::learn_links()) : ?>
       <aside class="fides-cx-learn fides-cx-learn--inline fides-rp-learn" aria-labelledby="fides-cx-learn-title">
         <h3 class="fides-cx-learn__title" id="fides-cx-learn-title"><?php echo esc_html(self::tx('Learn more')); ?></h3>
         <ul class="fides-cx-learn__list">
@@ -187,6 +188,7 @@ final class Fides_RP_Detail_Page {
           <?php endforeach; ?>
         </ul>
       </aside>
+      <?php endif; ?>
 
       <?php echo self::credentials_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       <?php echo self::wallets_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -390,7 +392,15 @@ final class Fides_RP_Detail_Page {
                 'likes' => '',
             );
         }
-        return self::relation_section('use-cases', 'Use cases', self::with_likes($rows), 'No use cases linked yet.', true);
+        $unavailable = ! class_exists('Fides_Use_Case_Design') || ! Fides_Use_Case_Design::items();
+        return self::relation_section(
+            'use-cases',
+            'Use cases',
+            self::with_likes($rows),
+            'No use cases linked yet.',
+            true,
+            $unavailable ? 'The use case catalog is not available right now.' : ''
+        );
     }
 
     /**
@@ -516,7 +526,8 @@ final class Fides_RP_Detail_Page {
             self::with_likes($rows),
             'No issuers share a catalog-linked credential type with this relying party.',
             true,
-            '',
+            class_exists('Fides_Issuer_Design') && method_exists('Fides_Issuer_Design', 'items') && Fides_Issuer_Design::items()
+                ? '' : 'The issuer catalog is not available right now.',
             $rows ? 'These issuers offer credential types that this relying party accepts. This does not establish a direct integration.' : ''
         );
     }

@@ -1840,6 +1840,9 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf-top .fides-cxf-back a::before { content: "\2190\00a0"; }
 .fides-cxf-top .fides-cxf-back a:hover { text-decoration: underline; }
 .fides-cxf-top .fides-cxf-crumbs { min-width: 0; margin: 0; padding-left: 20px; border-left: 1px solid var(--cxf-line); font-size: inherit; line-height: inherit; }
+.fides-cxf-crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cxf-crumbs li { margin: 0; padding: 0; }
+.fides-cxf-crumbs li + li::before { content: "/"; margin: 0 8px; color: #51647C; }
 .fides-cxf-intro { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin: 0 0 28px; padding: 24px 28px; border-radius: 8px; background: var(--cxf-current); }
 .fides-cxf-intro__title { margin: 0; color: #14243D; font-size: 2.25rem; font-weight: 750; line-height: 2.625rem; }
 .fides-cxf-intro__lead { margin: 0; color: #51647C; font-size: 1rem; line-height: 1.375rem; font-weight: 400; }

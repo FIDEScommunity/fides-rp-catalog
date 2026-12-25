@@ -203,7 +203,7 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
                 }
                 $overview = class_exists('Fides_RP_Design')
                     ? Fides_RP_Design::listing_url()
-                    : home_url('/fides-design-pilot/relying-parties/');
+                    : home_url('/ecosystem-explorer/relying-party-catalog/');
                 $explorer = class_exists('Fides_DS_Site_Shell')
                     ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
                     : home_url('/ecosystem-explorer/');
@@ -255,7 +255,7 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
             $plugin_url = plugin_dir_url(dirname(__FILE__));
             $overview   = class_exists('Fides_RP_Design')
                 ? Fides_RP_Design::listing_url()
-                : home_url('/fides-design-pilot/relying-parties/');
+                : home_url('/ecosystem-explorer/relying-party-catalog/');
             $explorer   = class_exists('Fides_DS_Site_Shell')
                 ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
                 : home_url('/ecosystem-explorer/');

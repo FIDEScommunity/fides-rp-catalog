@@ -89,6 +89,9 @@ trait Fides_RP_CX {
         add_action('template_redirect', array(__CLASS__, 'prepare_canonical'), 20);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 20, 2);
         add_filter('wpseo_frontend_presenters', array(__CLASS__, 'filter_yoast_presenters'), 20);
+        add_filter('wpseo_robots_array', array(__CLASS__, 'filter_yoast_robots'), 20);
+        add_filter('wp_sitemaps_posts_query_args', array(__CLASS__, 'filter_sitemap_query'), 20, 2);
+        add_filter('wpseo_exclude_from_sitemap_by_post_ids', array(__CLASS__, 'filter_yoast_sitemap_exclusions'), 20);
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
         add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
@@ -820,7 +823,8 @@ trait Fides_RP_CX {
         if (class_exists('Fides_Issuer_Design') && method_exists('Fides_Issuer_Design', 'detail_url')) {
             return Fides_Issuer_Design::detail_url($id);
         }
-        return add_query_arg('issuer', rawurlencode($id), home_url('/ecosystem-explorer/issuer-catalog/'));
+        $base = self::local_catalog_url('fides_rp_catalog_issuer_catalog_url', '/ecosystem-explorer/issuer-catalog/');
+        return $base === '' ? '' : add_query_arg('issuer', rawurlencode($id), $base);
     }
 
     public static function use_case_url(string $id): string {
@@ -830,66 +834,61 @@ trait Fides_RP_CX {
         if (class_exists('Fides_Use_Case_Design') && method_exists('Fides_Use_Case_Design', 'detail_url')) {
             return Fides_Use_Case_Design::detail_url($id);
         }
-        $base = (string) get_option('fides_rp_catalog_use_case_catalog_url', 'https://fides.community/ecosystem-explorer/use-cases/');
-        return add_query_arg('usecase', rawurlencode($id), trailingslashit($base));
+        $base = self::local_catalog_url('fides_rp_catalog_use_case_catalog_url', '/ecosystem-explorer/use-cases/');
+        return $base === '' ? '' : add_query_arg('usecase', rawurlencode($id), $base);
     }
 
+    /** Only Learn pages that exist on this site. */
     public static function learn_links(): array {
         $out = array();
         foreach (self::LEARN_LINKS as $link) {
-            $url = self::learn_destination($link[1]);
-            $out[] = array(self::learn_page_title($url, $link[0]), $url);
+            $url = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url($link[1]) : home_url($link[1]);
+            $id  = self::local_page_id($url);
+            if ($id > 0) {
+                $out[] = array(self::learn_page_title($id, $link[0]), $url);
+            }
+        }
+        if (! $out) {
+            // Sites without the Learn topics keep the topic page the old listing linked to.
+            $url = home_url('/topics/relying-parties/');
+            $id  = self::local_page_id($url);
+            if ($id > 0) {
+                $out[] = array(self::learn_page_title($id, 'Relying parties'), $url);
+            }
         }
         return $out;
     }
 
-    /** Prefer a Learn page that exists on this site, including a design-pilot copy. */
-    private static function learn_destination(string $path): string {
-        $candidates = array();
-        if (class_exists('Fides_DS_Site_Shell')) {
-            $candidates[] = Fides_DS_Site_Shell::url($path);
-        }
-        $candidates[] = home_url($path);
-        $candidates[] = home_url('/fides-design-pilot' . $path);
-        foreach ($candidates as $url) {
-            $id = self::learn_page_id($url);
-            if ($id > 0) {
-                $permalink = get_permalink($id);
-                if (is_string($permalink) && $permalink !== '') {
-                    return $permalink;
-                }
-            }
-        }
-        foreach ($candidates as $url) {
-            if (is_string($url) && $url !== '') {
-                return $url;
-            }
-        }
-        return home_url($path);
-    }
-
-    private static function learn_page_id(string $url): int {
-        if ($url === '') {
+    /** Post ID of a URL on this site, or 0 when there is no published destination. */
+    private static function local_page_id(string $url): int {
+        if ((string) wp_parse_url($url, PHP_URL_HOST) !== (string) wp_parse_url(home_url('/'), PHP_URL_HOST)) {
             return 0;
         }
         $id = url_to_postid($url);
-        if ($id > 0) {
-            return $id;
+        if ($id <= 0) {
+            $path = (string) wp_parse_url($url, PHP_URL_PATH);
+            $home = (string) wp_parse_url(home_url('/'), PHP_URL_PATH);
+            if ($home !== '' && $home !== '/' && str_starts_with($path, untrailingslashit($home))) {
+                $path = substr($path, strlen(untrailingslashit($home)));
+            }
+            $page = get_page_by_path(trim($path, '/'));
+            $id   = $page instanceof WP_Post ? (int) $page->ID : 0;
         }
-        $path = (string) wp_parse_url($url, PHP_URL_PATH);
-        $home = (string) wp_parse_url(home_url('/'), PHP_URL_PATH);
-        if ($home !== '' && $home !== '/' && str_starts_with($path, untrailingslashit($home))) {
-            $path = substr($path, strlen(untrailingslashit($home)));
-        }
-        $page = get_page_by_path(trim($path, '/'));
-        return $page instanceof WP_Post ? (int) $page->ID : 0;
+        return $id > 0 && get_post_status($id) === 'publish' ? $id : 0;
     }
 
-    private static function learn_page_title(string $url, string $fallback): string {
-        $id = self::learn_page_id($url);
-        if ($id <= 0) {
-            return $fallback;
+    /** Listing of another catalog on this site: the saved URL if it exists here, else the standard page, else ''. */
+    private static function local_catalog_url(string $option, string $path): string {
+        foreach (array(trim((string) get_option($option, '')), home_url($path)) as $url) {
+            if ($url !== '' && self::local_page_id($url) > 0) {
+                return trailingslashit($url);
+            }
         }
+        return '';
+    }
+
+    /** Use the destination page title when available. */
+    private static function learn_page_title(int $id, string $fallback): string {
         $title = trim(html_entity_decode(wp_strip_all_tags(get_the_title($id)), ENT_QUOTES, 'UTF-8'));
         return $title !== '' ? $title : $fallback;
     }
@@ -1208,6 +1207,50 @@ trait Fides_RP_CX {
 
     private static function on_detail_route(): bool {
         return self::is_detail_route() && is_page() && (int) get_queried_object_id() === self::detail_page_id();
+    }
+
+    /** The record page without a known record: the template page itself or an unknown /relying-party/{id}/. */
+    private static function is_empty_record_view(): bool {
+        $page     = self::detail_page_id();
+        $template = $page > 0 && is_page() && (int) get_queried_object_id() === $page;
+        return ($template || self::on_detail_route()) && self::routed_record() === null;
+    }
+
+    /**
+     * Yoast prints its own robots tag. An empty record view must not be indexed.
+     *
+     * @param mixed $robots
+     * @return mixed
+     */
+    public static function filter_yoast_robots($robots) {
+        if (is_array($robots) && self::is_empty_record_view()) {
+            $robots['index'] = 'noindex';
+        }
+        return $robots;
+    }
+
+    /**
+     * The record page only renders through /relying-party/{id}/, so it stays out of the page sitemap.
+     *
+     * @param array<string, mixed> $args
+     * @return array<string, mixed>
+     */
+    public static function filter_sitemap_query($args, $post_type) {
+        $page = $post_type === 'page' ? self::detail_page_id() : 0;
+        if ($page > 0) {
+            $args['post__not_in'] = array_merge((array) ($args['post__not_in'] ?? array()), array($page));
+        }
+        return $args;
+    }
+
+    /**
+     * @param mixed $ids
+     * @return list<int>
+     */
+    public static function filter_yoast_sitemap_exclusions($ids): array {
+        $ids  = is_array($ids) ? $ids : array();
+        $page = self::detail_page_id();
+        return $page > 0 ? array_merge($ids, array($page)) : $ids;
     }
 
     private static function on_overview_page(): bool {
@@ -1530,7 +1573,7 @@ trait Fides_RP_CX {
         if (! is_array($robots)) {
             return $robots;
         }
-        if (self::on_detail_route() && self::routed_record() === null) {
+        if (self::is_empty_record_view()) {
             $robots['noindex'] = true;
         }
         if (self::on_overview_page() && class_exists('Fides_CX_Shell')) {
