@@ -1747,7 +1747,7 @@
         </div>
         <div class="fides-kpi-card ${filters.country.length > 0 ? 'active' : ''}" data-kpi-action="clear-country-filter">
           <span class="fides-kpi-value">${metrics.countryCount}</span>
-          <span class="fides-kpi-label">Countries</span>
+          <span class="fides-kpi-label">${metrics.countryCount === 1 ? "Country" : "Countries"}</span>
         </div>
       </div>
     `;
@@ -1813,6 +1813,8 @@
     if (kpiNew) kpiNew.textContent = String(metrics.newLast30Days);
     if (kpiUpdated) kpiUpdated.textContent = String(metrics.updatedLast30Days);
     if (kpiCountries) kpiCountries.textContent = String(metrics.countryCount);
+    const kpiCountriesLabel = container.querySelector('.fides-kpi-card[data-kpi-action="clear-country-filter"] .fides-kpi-label');
+    if (kpiCountriesLabel) kpiCountriesLabel.textContent = metrics.countryCount === 1 ? "Country" : "Countries";
     if (kpiAddedCard) kpiAddedCard.classList.toggle('active', filters.addedLast30Days);
     if (kpiCountryCard) kpiCountryCard.classList.toggle('active', filters.country.length > 0);
 

@@ -194,8 +194,8 @@ final class Fides_RP_Overview {
 
         <div class="fides-cx-kpiblock fides-cx-wide-only">
         <ul class="fides-cx-kpis" data-cx-swap="kpis" data-no-dynamic-translation>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="total"><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label"><?php echo esc_html(self::tx('Relying parties')); ?></span></li>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label"><?php echo esc_html(self::tx('Countries')); ?></span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="total"><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label" data-cx-kpi-label="total" data-one="<?php echo esc_attr(self::tx('Relying party')); ?>" data-many="<?php echo esc_attr(self::tx('Relying parties')); ?>"><?php echo esc_html(self::tx((int) $metrics['total'] === 1 ? 'Relying party' : 'Relying parties')); ?></span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label" data-cx-kpi-label="countries" data-one="<?php echo esc_attr(self::tx('Country')); ?>" data-many="<?php echo esc_attr(self::tx('Countries')); ?>"><?php echo esc_html(self::tx((int) $metrics['countries'] === 1 ? 'Country' : 'Countries')); ?></span></li>
           <?php if ($metrics['added'] > 0) : ?>
             <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="added"><?php echo esc_html((string) $metrics['added']); ?></span><span class="fides-cx-kpis__label"><?php echo esc_html(self::tx('New last 30 days')); ?></span></li>
           <?php endif; ?>

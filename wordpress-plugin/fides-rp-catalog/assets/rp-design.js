@@ -396,6 +396,13 @@
         var key = el.getAttribute("data-cx-kpi");
         if (Object.prototype.hasOwnProperty.call(kpiValues, key)) el.textContent = String(kpiValues[key]);
       });
+      Array.prototype.forEach.call(root.querySelectorAll("[data-cx-kpi-label]"), function (el) {
+        var key = el.getAttribute("data-cx-kpi-label");
+        if (!Object.prototype.hasOwnProperty.call(kpiValues, key)) return;
+        var one = el.getAttribute("data-one") || "";
+        var many = el.getAttribute("data-many") || "";
+        el.textContent = kpiValues[key] === 1 ? one : many;
+      });
 
       /* Sidebar: option counts and visibility, group dots, badge, Clear */
       var badgeLabel = form.querySelector("[data-cx-active-badge] .fides-ds-visually-hidden");

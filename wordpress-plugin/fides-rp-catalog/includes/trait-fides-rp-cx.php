@@ -861,11 +861,11 @@ trait Fides_RP_CX {
             }
         }
         if (! $out) {
-            // Sites without the Learn topics keep the topic page the old listing linked to.
-            $url = home_url('/topics/relying-parties/');
+            // Sites without the Learn topic list still use the current Learn article when it is published.
+            $url = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/learn/topics/ecosystem-roles/the-relying-party/') : home_url('/learn/topics/ecosystem-roles/the-relying-party/');
             $id  = self::local_page_id($url);
             if ($id > 0) {
-                $out[] = array(self::learn_page_title($id, 'Relying parties'), $url);
+                $out[] = array(self::learn_page_title($id, 'The relying party'), $url);
             }
         }
         return $out;
