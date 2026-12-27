@@ -41,6 +41,23 @@ final class Fides_RP_Overview {
         $add   = $add_attr !== '' ? Fides_RP_Design::form_url(self::local($add_attr)) : Fides_RP_Design::submit_url();
         $upd   = $upd_attr !== '' ? Fides_RP_Design::form_url(self::local($upd_attr)) : Fides_RP_Design::update_form_url();
         $orgs  = Fides_RP_Design::organization_catalog_url();
+        if (class_exists('Fides_Catalog_Closing')) {
+            Fides_Catalog_Closing::register('relying-parties', array(
+                'title'       => 'Add or update a listing',
+                'about_title' => 'About this catalog',
+            ));
+            $closing_actions = array();
+            if ($add !== '') {
+                $closing_actions[] = array('url' => $add, 'label' => 'Add a relying party');
+            }
+            if ($upd !== '') {
+                $closing_actions[] = array('url' => $upd, 'label' => 'Update a relying party');
+            }
+            if ($orgs !== '') {
+                $closing_actions[] = array('url' => $orgs, 'label' => 'Organizations catalog');
+            }
+            Fides_Catalog_Closing::set_actions('relying-parties', $closing_actions);
+        }
         $learn = Fides_RP_Design::learn_url();
 
         Fides_RP_Design::prime_likes(array_map(static function ($item) {
@@ -257,7 +274,7 @@ final class Fides_RP_Overview {
 
     <?php echo self::learn_block(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
-    <?php if ($add !== '' || $upd !== '') : ?>
+    <?php if (($add !== '' || $upd !== '') && ! (class_exists('Fides_Catalog_Closing') && Fides_Catalog_Closing::replaces('contribute', 'relying-parties'))) : ?>
       <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title"><?php echo esc_html(self::tx('Add or update a listing')); ?></h2>
         <p><?php echo esc_html(self::tx('Help keep the catalog up to date. Submit a listing or suggest an update.')); ?></p>

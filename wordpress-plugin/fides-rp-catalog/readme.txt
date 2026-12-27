@@ -2,13 +2,16 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.9.8
+Stable tag: 2.9.9
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 Relying party catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 2.9.9 =
+* The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="relying-parties"].
 
 = 2.9.8 =
 * The country and relying-party counts use singular and plural labels, including after a filter.
