@@ -71,7 +71,9 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
                 'Features', 'Documentation', 'Test credentials', 'API endpoint', 'Find a relying party',
                 'Find the relying party you want to update. You can review its current catalog information before submitting your proposal.',
                 'Find relying party *', 'Start typing…', 'Search results', 'Editing', 'View current listing',
-                'Back to Relying Parties',
+                'Back to Relying Parties', 'Add a relying party', 'Update relying party',
+                'You need a FIDES Community account to submit a relying party.',
+                'You need a FIDES Community account to suggest a relying party update.',
                 '(opens in a new tab)', 'Adding and updating a relying party works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.',
                 'Overview', 'Media', 'Protocols & credentials', 'Links & documentation', 'Fields marked * are required.',
                 'I confirm this information may be published *', 'Cancel', 'Submit update proposal', 'Submit relying party',
@@ -197,34 +199,22 @@ if (! class_exists('Fides_RP_Catalog_Submission_Forms')) {
             }
 
             if (! is_user_logged_in()) {
-                wp_enqueue_style('fides-rp-form');
-                if (wp_style_is('fides-design-system', 'registered')) {
-                    wp_enqueue_style('fides-design-system');
-                }
-                $overview = class_exists('Fides_RP_Design')
-                    ? Fides_RP_Design::listing_url()
-                    : home_url('/ecosystem-explorer/relying-party-catalog/');
-                $explorer = class_exists('Fides_DS_Site_Shell')
-                    ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
-                    : home_url('/ecosystem-explorer/');
-                $title    = $mode === 'update'
+                $title = $mode === 'update'
                     ? self::ui('Update relying party')
                     : self::ui('Add a relying party');
-                $crumbs   = class_exists('Fides_DS_Page_Header')
-                    ? Fides_DS_Page_Header::crumbs(array(
-                        array('label' => self::ui('Ecosystem Explorer'), 'url' => $explorer),
-                        array('label' => self::ui('Relying Parties'), 'url' => $overview),
-                        array('label' => $title, 'url' => ''),
-                    ), 'fides-cx-crumbs fides-cxf-crumbs')
-                    : '';
-                return $crumbs
-                    . '<div class="fides-use-case-card fides-cxf-signin">'
-                    . '<p class="fides-cxf-back"><a href="' . esc_url($overview) . '"><span aria-hidden="true">←</span> ' . esc_html(self::ui('Back to Relying Parties')) . '</a></p>'
-                    . '<h1 class="fides-cxf-intro__title">' . esc_html($title) . '</h1>'
-                    . '<p>' . esc_html(self::ui('You must be signed in to submit relying party catalog changes.')) . '</p>'
-                    . '<p><a class="fides-rp-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html(self::ui('Sign in to continue')) . '</a></p>'
-                    . '<p><a class="fides-cxf-cancel" href="' . esc_url($overview) . '">' . esc_html(self::ui('Cancel')) . '</a></p>'
-                    . '</div>';
+                $account = $mode === 'update'
+                    ? self::ui('You need a FIDES Community account to suggest a relying party update.')
+                    : self::ui('You need a FIDES Community account to submit a relying party.');
+                if (class_exists('Fides_CX_Shell')) {
+                    return Fides_CX_Shell::signin_notice(array(
+                        'title'     => $title,
+                        'account'   => $account,
+                        'login_url' => self::form_login_url(),
+                        'narrow'    => self::ui('Adding and updating a relying party works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.'),
+                    ));
+                }
+                wp_enqueue_style('fides-rp-form');
+                return '<div class="fides-use-case-card fides-cxf-signin"><h1>' . esc_html($title) . '</h1><p>' . esc_html($account) . '</p><p><a class="fides-rp-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html(self::ui('Sign in to continue')) . '</a></p></div>';
             }
 
             $user = wp_get_current_user();

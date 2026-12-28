@@ -304,6 +304,8 @@ final class Fides_RP_Design {
         'Update a relying party'                               => 'Een vertrouwende partij bijwerken',
         'Back to Relying Parties'                              => 'Terug naar vertrouwende partijen',
         'You must be signed in to submit relying party catalog changes.' => 'Je moet ingelogd zijn om wijzigingen in de catalogus van vertrouwende partijen in te dienen.',
+        'You need a FIDES Community account to submit a relying party.' => 'Je hebt een FIDES Community-account nodig om een vertrouwende partij in te dienen.',
+        'You need a FIDES Community account to suggest a relying party update.' => 'Je hebt een FIDES Community-account nodig om een wijziging van een vertrouwende partij voor te stellen.',
         'Sign in to continue'                                  => 'Log in om verder te gaan',
         'Propose changes to an existing catalog listing. Every change is reviewed before publication.' => 'Stel wijzigingen voor op een bestaande catalogusvermelding. Elke wijziging wordt beoordeeld voordat hij wordt gepubliceerd.',
         'Submit a new relying party for review before it appears in the catalog.' => 'Dien een nieuwe vertrouwende partij in ter beoordeling voordat hij in de catalogus verschijnt.',
