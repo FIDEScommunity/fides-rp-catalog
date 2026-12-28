@@ -48,10 +48,10 @@ final class Fides_RP_Overview {
             ));
             $closing_actions = array();
             if ($add !== '') {
-                $closing_actions[] = array('url' => $add, 'label' => 'Add a relying party');
+                $closing_actions[] = array('url' => $add, 'label' => 'Add a relying party', 'form' => '1');
             }
             if ($upd !== '') {
-                $closing_actions[] = array('url' => $upd, 'label' => 'Update a relying party');
+                $closing_actions[] = array('url' => $upd, 'label' => 'Update a relying party', 'form' => '1');
             }
             if ($orgs !== '') {
                 $closing_actions[] = array('url' => $orgs, 'label' => 'Organizations catalog');
@@ -278,9 +278,10 @@ final class Fides_RP_Overview {
       <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title"><?php echo esc_html(self::tx('Add or update a listing')); ?></h2>
         <p><?php echo esc_html(self::tx('Help keep the catalog up to date. Submit a listing or suggest an update.')); ?></p>
+        <?php if ($add !== '' || $upd !== '') : ?><p class="fides-cx-contribute__note fides-cx-narrow-only"><?php echo esc_html(self::tx('To add or update a listing, please use a desktop or laptop.')); ?></p><?php endif; ?>
         <div class="fides-cx-contribute__actions">
-          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($add); ?>"><span><?php echo esc_html(self::tx('Add a relying party')); ?></span> <span aria-hidden="true">→</span></a><?php endif; ?>
-          <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($upd); ?>"><span><?php echo esc_html(self::tx('Update a relying party')); ?></span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($add); ?>"><span><?php echo esc_html(self::tx('Add a relying party')); ?></span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($upd); ?>"><span><?php echo esc_html(self::tx('Update a relying party')); ?></span> <span aria-hidden="true">→</span></a><?php endif; ?>
           <?php if ($orgs !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($orgs); ?>"><span><?php echo esc_html(self::tx('Organizations catalog')); ?></span> <span aria-hidden="true">→</span></a><?php endif; ?>
         </div>
       </section>
