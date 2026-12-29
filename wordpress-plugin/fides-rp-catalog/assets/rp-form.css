@@ -1274,3 +1274,795 @@ span.fides-pro-plan-badge:hover {
     min-width: 0;
   }
 }
+
+
+/* Design-pilot form shell, shared with the other catalog forms. */
+.fides-rp-submission-root {
+  max-width: 980px;
+  margin: 0 auto;
+  color: #0f172a;
+}
+
+.fides-rp-submission-root.fides-cxf {
+  max-width: none;
+  margin: 0;
+}
+
+.fides-rp-submission-root .fides-use-case-card {
+  padding: 20px;
+  border: 1px solid #d4d7dd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 6%);
+  color: #0f172a;
+}
+
+.fides-rp-form {
+  --fides-field-gap: 6px;
+  --fides-field-stack-gap: 28px;
+  --fides-section-block-gap: 32px;
+  margin-top: 14px;
+}
+
+.fides-issuer-fields[hidden],
+.fides-issuer-additional-sections[hidden],
+.fides-rp-form .fides-org-submit-block[hidden],
+.fides-rp-form .fides-update-banner-row[hidden],
+.fides-rp-form .fides-lookup-field[hidden],
+.fides-rp-form [hidden] {
+  display: none !important;
+}
+
+.fides-issuer-fields {
+  margin-top: var(--fides-field-stack-gap);
+  padding-top: var(--fides-field-stack-gap);
+  border-top: 1px solid #e2e8f0;
+}
+
+.fides-issuer-additional-sections {
+  display: block;
+}
+
+.fides-form-section {
+  margin: var(--fides-section-block-gap) 0 12px;
+  padding: 18px 16px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.fides-form-section-first {
+  margin-top: 0;
+}
+
+.fides-form-section-title {
+  margin: 0 0 8px !important;
+  color: #0f172a !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em;
+}
+
+.fides-form-section-intro {
+  margin: 0 0 14px !important;
+  color: #64748b !important;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.fides-form-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fides-field-stack-gap);
+}
+
+.fides-form-section-body > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.fides-rp-form .fides-form-row,
+.fides-rp-form .fides-linked-field {
+  display: grid;
+  gap: var(--fides-field-gap);
+  min-width: 0;
+  margin: 0;
+}
+
+.fides-rp-form label {
+  display: block;
+  margin: 0;
+  color: #0f172a !important;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: default !important;
+}
+
+.fides-rp-form .fides-help {
+  margin: 0;
+  color: #64748b !important;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.fides-field-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+}
+
+.fides-description-counter {
+  margin: 0 !important;
+  color: #94a3b8 !important;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fides-rp-form input:not([type="checkbox"]):not([type="radio"]),
+.fides-rp-form select,
+.fides-rp-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px;
+  background-color: #fff !important;
+  color: #0f172a !important;
+  font: inherit;
+  font-size: 15px;
+}
+
+.fides-rp-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.fides-rp-form input::placeholder,
+.fides-rp-form textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+.fides-rp-form input:focus,
+.fides-rp-form select:focus,
+.fides-rp-form textarea:focus {
+  border-color: #2563eb !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(37 99 235 / 15%);
+}
+
+.fides-rp-form select {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.fides-rp-form .fides-input-locked,
+.fides-rp-form input[readonly],
+.fides-rp-form select:disabled {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  cursor: default;
+}
+
+.fides-form-grid {
+  display: grid;
+  gap: 12px 16px;
+}
+
+.fides-form-grid-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fides-issuer-picker-body {
+  gap: 16px;
+}
+
+.fides-lookup-hint {
+  margin: 4px 0 0 !important;
+  color: #2563eb !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.fides-lookup-results {
+  max-height: 200px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 8%);
+  list-style: none;
+}
+
+.fides-lookup-results:empty {
+  display: none;
+}
+
+.fides-lookup-results li {
+  margin: 0;
+}
+
+.fides-lookup-results li + li {
+  border-top: 1px solid #e2e8f0;
+}
+
+.fides-lookup-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #0f172a;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fides-lookup-option:hover,
+.fides-lookup-option:focus-visible {
+  background: #eff6ff;
+  outline: none;
+}
+
+.fides-lookup-option small {
+  display: block;
+  margin-top: 1px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.fides-lookup-option > span:last-child {
+  flex-shrink: 0;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fides-update-banner-row:not([hidden]) {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.fides-update-banner {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 0.35em;
+  padding: 10px 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.fides-secondary-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fides-secondary-btn:hover {
+  background: #f8fafc;
+}
+
+.fides-reference-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fides-reference-chips:not(:empty) {
+  margin-top: 8px;
+}
+
+.fides-reference-chips:empty {
+  display: none;
+}
+
+.fides-reference-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.fides-reference-chip button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fides-consent {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.fides-consent label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0f172a !important;
+  font-weight: 400;
+  cursor: pointer !important;
+}
+
+.fides-consent input {
+  flex-shrink: 0;
+  width: auto;
+  margin: 0;
+}
+
+.fides-form-actions button {
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.fides-form-actions button:hover {
+  background: #1e293b;
+}
+
+.fides-form-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.fides-form-message {
+  min-height: 1.4em;
+  color: #334155;
+  font-size: 14px;
+}
+
+.fides-form-message:empty {
+  display: none;
+}
+
+.fides-form-message.is-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.fides-form-message.is-success {
+  color: #166534;
+}
+
+.fides-form-row--invalid {
+  padding: 10px 12px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+.fides-form-row--invalid > label {
+  color: #b91c1c !important;
+}
+
+.fides-consent--invalid {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+.fides-form-field-invalid {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 18%) !important;
+}
+
+@media (max-width: 700px) {
+  .fides-form-grid-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .fides-update-banner-row:not([hidden]) {
+    flex-direction: column;
+  }
+
+  .fides-secondary-btn {
+    width: 100%;
+  }
+}
+
+.fides-form-accordion {
+  padding: 0;
+  overflow: hidden;
+}
+
+.fides-form-accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.fides-form-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.fides-form-accordion-summary::marker {
+  content: "";
+}
+
+.fides-form-accordion-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fides-form-accordion .fides-form-section-title {
+  margin: 0 !important;
+}
+
+.fides-form-accordion-badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fides-form-accordion-chevron {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-right: 2px solid #475569;
+  border-bottom: 2px solid #475569;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.fides-form-accordion[open] .fides-form-accordion-chevron {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.fides-form-accordion-summary:hover {
+  background: rgb(59 130 246 / 4%);
+}
+
+.fides-form-accordion-summary:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.fides-form-accordion-panel {
+  padding: 0 16px 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.fides-form-accordion-panel .fides-form-section-intro {
+  margin: 14px 0 !important;
+}
+
+
+/* CX form shell — same setup as wallet/connector catalogs */
+.fides-cxf {
+  --cxf-ink: #12213C;
+  --cxf-text: #405673;
+  --cxf-muted: #51647C;
+  --cxf-link: #0759BA;
+  --cxf-brand: var(--fides-ds-brand, #0a6ef3);
+  --cxf-brand-dark: var(--fides-ds-link, #0848a3);
+  --cxf-focus: #075DCC;
+  --cxf-line: #DCE5F0;
+  --cxf-field: #BFCDE0;
+  --cxf-soft: #F6F8FC;
+  --cxf-intro: #EBF1F8;
+  --cxf-current: #EAF2FB;
+  color: var(--cxf-ink);
+  font-family: var(--fides-ds-font, "FIDES Inter", Inter, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.fides-cxf *, .fides-cxf *::before, .fides-cxf *::after { box-sizing: border-box; }
+.fides-cxf a { color: var(--cxf-link); text-decoration: underline; text-underline-offset: 3px; }
+.fides-cxf a:hover { text-decoration-thickness: 2px; }
+.fides-cxf a:focus-visible, .fides-cxf button:focus-visible, .fides-cxf summary:focus-visible,
+.fides-cxf input:focus-visible, .fides-cxf select:focus-visible, .fides-cxf textarea:focus-visible {
+  outline: 2px solid var(--cxf-focus);
+  outline-offset: 2px;
+}
+
+.fides-cxf-small { display: none; }
+@media (max-width: 1023.98px) {
+  .fides-cxf-small { display: block; padding: 20px; border: 1px solid var(--cxf-line); background: var(--cxf-intro); margin: 24px 20px; }
+  .fides-cxf-small__title { margin: 0 0 8px; color: var(--cxf-ink); font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+  .fides-cxf-small p { margin: 0 0 8px; color: var(--cxf-text); }
+  .fides-cxf-page { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .fides-cxf-small { margin-inline: 32px; }
+}
+
+.fides-cxf-page { max-width: 1440px; margin-inline: auto; padding: 32px var(--fides-ds-space-6, 32px) 64px; }
+@media (min-width: 1100px) { .fides-cxf-page { padding-inline: var(--fides-ds-space-7, 48px); } }
+.fides-cxf-top { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 20px; min-height: 24px; margin: 0 0 28px; font-size: 0.875rem; line-height: 1.375rem; }
+.fides-cxf-top .fides-cxf-back { flex: 0 0 auto; margin: 0; font-size: inherit; font-weight: 400; line-height: inherit; }
+.fides-cxf-top .fides-cxf-back a { color: var(--cxf-text); text-decoration: none; }
+.fides-cxf-top .fides-cxf-back a::before { content: "\2190\00a0"; }
+.fides-cxf-top .fides-cxf-back a:hover { text-decoration: underline; }
+.fides-cxf-top .fides-cxf-crumbs { min-width: 0; margin: 0; padding-left: 20px; border-left: 1px solid var(--cxf-line); font-size: inherit; line-height: inherit; }
+.fides-cxf-crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cxf-crumbs li { margin: 0; padding: 0; }
+.fides-cxf-crumbs li + li::before { content: "/"; margin: 0 8px; color: #51647C; }
+.fides-cxf-intro { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin: 0 0 28px; padding: 24px 28px; border-radius: 8px; background: var(--cxf-current); }
+.fides-cxf-intro__title { margin: 0; color: #14243D; font-size: 2.25rem; font-weight: 750; line-height: 2.625rem; }
+.fides-cxf-intro__lead { margin: 0; color: #51647C; font-size: 1rem; line-height: 1.375rem; font-weight: 400; }
+.fides-cxf-intro[hidden] { display: none; }
+
+.fides-cxf-picker { margin: 0 0 28px; max-width: 640px; }
+.fides-cxf--revealed .fides-cxf-picker { max-width: none; }
+.fides-cxf-picker__title { margin: 0 0 8px; color: var(--cxf-ink); font-size: 1.375rem; font-weight: 700; line-height: 1.75rem; }
+.fides-cxf-picker .fides-form-section-intro { margin: 0 0 16px; }
+.fides-cxf-picker .fides-linked-field { margin-top: 0; }
+.fides-cxf .fides-cxf-editing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 18px; border: 1px solid var(--cxf-line); border-radius: 8px; background: #fff; }
+.fides-cxf .fides-cxf-editing[hidden] { display: none; }
+.fides-cxf .fides-cxf-editing .fides-update-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; padding: 0; border: 0; background: none; }
+.fides-cxf .fides-cxf-editing .fides-update-banner-label { color: #14243D; font-size: 1.0625rem; font-weight: 400; }
+.fides-cxf .fides-cxf-editing strong { color: #14243D; font-size: 1.0625rem; font-weight: 700; }
+.fides-cxf .fides-cxf-editing code { padding: 0; background: none; color: #51647C; font-size: 0.875rem; font-weight: 400; line-height: 1.25rem; }
+.fides-cxf-editing__actions { display: flex; align-items: center; gap: 20px; }
+.fides-cxf-link { font-size: 0.875rem; font-weight: 600; }
+.fides-cxf-link::after { content: "\00a0\2197"; }
+.fides-cxf-link[hidden] { display: none; }
+.fides-cxf-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.fides-cxf-layout { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.fides-cxf-nav { position: sticky; top: 24px; }
+.fides-cxf-nav ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.fides-cxf .fides-cxf-nav__link { display: block; padding: 12px 16px; border-radius: 6px; color: #14243D; font-size: 0.9375rem; font-weight: 500; line-height: 1.3125rem; text-decoration: none; }
+.fides-cxf .fides-cxf-nav__link:hover { background: var(--cxf-soft); text-decoration: none; }
+.fides-cxf .fides-cxf-nav__link[aria-current="true"] { background: var(--cxf-current); color: var(--cxf-link); font-weight: 700; }
+.fides-cxf:not(.fides-cxf--revealed) [data-cxf-optional] { display: none; }
+.fides-cxf--update:not(.fides-cxf--revealed) .fides-cxf-nav,
+.fides-cxf--update:not(.fides-cxf--revealed) .fides-cxf-required,
+.fides-cxf--update:not(.fides-cxf--revealed) #fides-cxf-section-overview { display: none; }
+.fides-cxf--update:not(.fides-cxf--revealed) .fides-cxf-layout { display: block; }
+
+.fides-cxf-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fides-cxf-required { margin: 0; color: var(--cxf-muted); font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cxf .fides-issuer-optional-sections,
+.fides-cxf .fides-rp-optional-sections { display: flex; flex-direction: column; gap: 16px; }
+.fides-cxf .fides-issuer-optional-sections[hidden],
+.fides-cxf .fides-rp-optional-sections[hidden] { display: none; }
+
+.fides-cxf .fides-cxf-section { margin: 0; padding: 0; border: 1px solid var(--cxf-line); border-radius: 7px; background: #fff; scroll-margin-top: 24px; overflow: visible; }
+.fides-cxf .fides-cxf-section__summary { padding: 15px 18px; border-radius: 7px; background: var(--cxf-soft); }
+.fides-cxf .fides-cxf-section[open] > .fides-cxf-section__summary { border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--cxf-line); }
+.fides-cxf .fides-cxf-section__summary:hover { background: #EEF3FA; }
+.fides-cxf-section__heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fides-cxf .fides-cxf-section__title { margin: 0; color: #14243D; font-size: 1.0625rem; font-weight: 650; line-height: 1.4375rem; }
+.fides-cxf-section__summary-text { color: #51647C; font-size: 0.875rem; font-weight: 400; line-height: 1.25rem; }
+.fides-cxf .fides-cxf-section__panel { padding: 4px 18px 24px; border-top: 0; }
+.fides-cxf .fides-cxf-section__panel > .fides-form-section-body,
+.fides-cxf .fides-cxf-section__panel > .fides-media-section-body { margin-top: 18px; }
+.fides-cxf .fides-form-section-intro { margin: 18px 0 0; color: var(--cxf-text); font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cxf .fides-cxf-section--static { padding: 0; border: 0; background: none; }
+.fides-cxf .fides-cxf-overview__title { margin: 0 0 4px; color: #14243D; font-size: 1.375rem; font-weight: 700; line-height: 1.75rem; }
+.fides-cxf .fides-cxf-section--static > .fides-cxf-required { margin: 0 0 16px; }
+.fides-cxf .fides-cxf-section--static > .fides-form-section-intro { margin: 0 0 var(--fides-field-stack-gap, 28px); }
+
+.fides-cxf .fides-use-case-form { margin-top: 0; --fides-field-stack-gap: 32px; }
+.fides-cxf .fides-use-case-form .fides-form-row > label,
+.fides-cxf .fides-use-case-form .fides-form-row > .fides-form-label,
+.fides-cxf .fides-use-case-form .fides-linked-field > label {
+  color: #14243D; font-size: 0.875rem; font-weight: 650; line-height: 1.25rem;
+}
+.fides-cxf .fides-use-case-form .fides-form-row > .fides-help,
+.fides-cxf .fides-use-case-form .fides-linked-field > .fides-help { color: #51647C; font-size: 0.875rem; font-weight: 400; line-height: 1.25rem; }
+.fides-cxf .fides-form-row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.fides-cxf .fides-form-row select,
+.fides-cxf .fides-form-row textarea {
+  min-height: 43px; padding: 10px 12px; border: 1px solid var(--cxf-field); border-radius: 6px;
+  background-color: #fff; color: #14243D; font-family: inherit; font-size: 0.9375rem; font-weight: 400; line-height: 1.3125rem;
+}
+.fides-cxf .fides-form-row textarea { min-height: 96px; }
+.fides-cxf .fides-form-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  padding: 8px 12px;
+}
+
+/* Side-by-side fields share label, help and control rows, so inputs line up whatever the help length.
+   The same 6px separates label and help as on a single field. The control sits 4px further down. */
+.fides-cxf .fides-form-grid-pair { grid-template-rows: auto auto auto; row-gap: var(--fides-field-gap, 6px); align-items: start; }
+.fides-cxf .fides-form-grid-pair > .fides-form-row { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.fides-cxf .fides-form-grid-pair > .fides-form-row > label,
+.fides-cxf .fides-form-grid-pair > .fides-form-row > .fides-form-label,
+.fides-cxf .fides-form-grid-pair > .fides-form-row > .fides-form-label-with-info { grid-row: 1; }
+.fides-cxf .fides-form-grid-pair > .fides-form-row > .fides-help { grid-row: 2; }
+.fides-cxf .fides-form-grid-pair > .fides-form-row > .fides-help + *,
+.fides-cxf .fides-form-grid-pair > .fides-form-row > label + :not(.fides-help),
+.fides-cxf .fides-form-grid-pair > .fides-form-row > .fides-form-label + :not(.fides-help),
+.fides-cxf .fides-form-grid-pair > .fides-form-row > .fides-form-label-with-info + :not(.fides-help) { grid-row: 3; }
+.fides-cxf .fides-use-case-form .fides-help + * { margin-top: 4px; }
+
+.fides-cxf .fides-cxf-submit { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--cxf-line); }
+.fides-cxf .fides-cxf-submit[hidden] { display: none; }
+.fides-cxf .fides-cxf-actions { display: flex; align-items: center; justify-content: flex-end; gap: 22px; margin: 0; }
+.fides-cxf .fides-cxf-actions button[type="submit"] {
+  min-height: 44px; padding: 11px 18px; border: 1px solid var(--cxf-brand); border-radius: 0;
+  background: var(--cxf-brand); color: #fff; font-family: inherit; font-size: 0.9375rem; font-weight: 700; line-height: 1.3125rem;
+}
+.fides-cxf .fides-cxf-actions button[type="submit"]:hover { border-color: var(--cxf-brand-dark); background: var(--cxf-brand-dark); }
+.fides-cxf .fides-cxf-cancel { padding: 10px 4px; border: 0; background: none; color: var(--cxf-link); font-family: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.3125rem; text-decoration: none; cursor: pointer; }
+.fides-cxf .fides-cxf-cancel:hover { text-decoration: underline; }
+.fides-cxf .fides-secondary-btn {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 43px; padding: 10px 16px; border: 1px solid var(--cxf-field); border-radius: 0;
+  background: #fff; color: #14243D; font-family: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.3125rem;
+}
+.fides-cxf .fides-secondary-btn:hover { border-color: var(--cxf-link); background: var(--cxf-current); color: var(--cxf-link); }
+
+.fides-cxf-done { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; margin: 0 0 48px; padding: 32px 36px; border-radius: 8px; background: var(--cxf-current); }
+.fides-cxf-done[hidden] { display: none; }
+.fides-cxf-done:focus { outline: none; }
+.fides-cxf-done:focus-visible { outline: 2px solid var(--cxf-focus); outline-offset: 2px; }
+.fides-cxf-done__icon { display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: #fff; color: var(--cxf-link); font-size: 1.375rem; font-weight: 750; }
+.fides-cxf-done__title { margin: 0; color: var(--cxf-ink); font-size: 2.25rem; font-weight: 750; line-height: 1.2; }
+.fides-cxf-done__text { max-width: 700px; margin: 0; color: var(--cxf-text); font-size: 1rem; line-height: 1.4375rem; }
+.fides-cxf-done__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+.fides-cxf .fides-cxf-done a.fides-cxf-done__primary {
+  display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 11px 18px;
+  border: 1px solid var(--cxf-brand); border-radius: 0; background: var(--cxf-brand); color: #fff !important;
+  font-size: 0.9375rem; font-weight: 700; line-height: 1.3125rem; text-decoration: none !important;
+}
+.fides-cxf .fides-cxf-done a.fides-cxf-done__primary:hover { border-color: var(--cxf-brand-dark); background: var(--cxf-brand-dark); color: #fff !important; }
+
+.fides-cxf-signin { max-width: 40rem; margin: 24px auto; padding: 24px; border: 1px solid var(--cxf-line); border-radius: 8px; background: #fff; }
+.fides-cxf .fides-issuer-fields { border-top: 0; margin-top: var(--fides-field-stack-gap, 28px); padding-top: 0; }
+.fides-cxf .fides-form-section.fides-cxf-section { background: #fff; }
+
+.fides-cxf .fides-rp-form .fides-cxf-editing:not([hidden]) { align-items: center; margin-bottom: 24px; }
+.fides-cxf .fides-cxf-editing .fides-update-banner { flex-direction: row; align-items: center; gap: 4px 6px; }
+.fides-cxf .fides-cxf-editing .fides-update-banner > * { margin: 0; }
+.fides-cxf .fides-use-case-form .fides-linked-field:not([hidden]) { display: flex; flex-direction: column; gap: var(--fides-field-gap, 6px); }
+.fides-cxf .fides-use-case-form .fides-linked-field > label,
+.fides-cxf .fides-use-case-form .fides-linked-field > .fides-help { display: block; margin: 0; }
+.fides-cxf .fides-cxf-picker .fides-linked-field > .fides-cxf-picker__title { margin: 0 0 8px; }
+.fides-cxf .fides-cxf-picker .fides-linked-field > .fides-form-section-intro { margin: 0 0 16px; }
+
+.fides-cxf .fides-form-row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.fides-cxf .fides-form-row select,
+.fides-cxf .fides-form-row textarea,
+.fides-cxf .fides-linked-inputs input,
+.fides-cxf .fides-use-case-form .fides-media-row .fides-media-field-input,
+.fides-cxf .fides-use-case-form .fides-media-row .fides-media-url-input {
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid var(--cxf-field);
+  border-radius: 6px;
+  background-color: #fff;
+  color: #14243D;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.3125rem;
+}
+.fides-cxf .fides-form-row input:focus,
+.fides-cxf .fides-form-row select:focus,
+.fides-cxf .fides-form-row textarea:focus,
+.fides-cxf .fides-linked-inputs input:focus,
+.fides-cxf .fides-use-case-form .fides-media-row .fides-media-field-input:focus,
+.fides-cxf .fides-use-case-form .fides-media-row .fides-media-url-input:focus {
+  border-color: var(--cxf-focus);
+  box-shadow: none;
+  outline: 2px solid var(--cxf-focus);
+  outline-offset: 0;
+}
+
+.fides-cxf .fides-secondary-btn,
+.fides-cxf .fides-use-case-form .fides-media-row .fides-media-action-btn,
+.fides-cxf .fides-linked-inputs .fides-secondary-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 16px;
+  border: 1px solid var(--cxf-field);
+  border-radius: 0;
+  background: #fff;
+  color: #14243D;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3125rem;
+}
+.fides-cxf .fides-secondary-btn:hover,
+.fides-cxf .fides-use-case-form .fides-media-row .fides-media-action-btn:hover,
+.fides-cxf .fides-linked-inputs .fides-secondary-btn:hover {
+  border-color: var(--cxf-link);
+  background: var(--cxf-current);
+  color: var(--cxf-link);
+}
+.fides-cxf.fides-org-submission-root .fides-use-case-form .fides-media-row .fides-media-action-btn,
+.fides-cxf.fides-rp-submission-root .fides-use-case-form .fides-media-row .fides-media-action-btn {
+  border: 1px solid var(--cxf-field) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #14243D !important;
+}
+.fides-cxf.fides-org-submission-root .fides-use-case-form .fides-media-row .fides-media-action-btn:hover,
+.fides-cxf.fides-rp-submission-root .fides-use-case-form .fides-media-row .fides-media-action-btn:hover {
+  border-color: var(--cxf-link) !important;
+  background: var(--cxf-current) !important;
+  color: var(--cxf-link) !important;
+}
+.fides-cxf.fides-org-submission-root .fides-use-case-form .fides-media-row .fides-media-field-input,
+.fides-cxf.fides-org-submission-root .fides-use-case-form .fides-media-row .fides-media-url-input,
+.fides-cxf.fides-rp-submission-root .fides-use-case-form .fides-media-row .fides-media-field-input,
+.fides-cxf.fides-rp-submission-root .fides-use-case-form .fides-media-row .fides-media-url-input {
+  background-color: #fff !important;
+  border: 1px solid var(--cxf-field) !important;
+  border-radius: 6px !important;
+  color: #14243D !important;
+}
+
+.fides-cxf .fides-media-section-body .fides-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: var(--fides-field-gap, 6px) 16px; align-items: start; margin: 0; }
+.fides-cxf .fides-media-section-body .fides-media-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--fides-field-gap, 6px); min-width: 0; margin: 0; }
+.fides-cxf .fides-media-col > label,
+.fides-cxf .fides-media-col > .fides-media-col-help { display: block; margin: 0; }
+.fides-cxf .fides-media-col > .fides-media-rows { margin: 0; }
+.fides-cxf .fides-use-case-form .fides-media-col-help { color: #51647C; font-size: 0.875rem; font-weight: 400; line-height: 1.25rem; }

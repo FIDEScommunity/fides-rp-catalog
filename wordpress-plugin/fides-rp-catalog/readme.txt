@@ -2,13 +2,41 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.9.5
+Stable tag: 2.9.11
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 Relying party catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 2.9.11 =
+* Logged-out Add and Update forms show a compact sign-in card with a visible heading and button.
+
+= 2.9.10 =
+* Below 1024px the overview hides Add a relying party and Update a relying party and shows a short note to use a desktop or laptop. Organizations catalog stays available. Contribute buttons stay on one row when they fit and otherwise stack at the same width.
+
+= 2.9.9 =
+* The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="relying-parties"].
+
+= 2.9.8 =
+* The country and relying-party counts use singular and plural labels, including after a filter.
+* When the Learn topic list is missing, the catalog links the current Learn article about the relying party.
+
+= 2.9.7 =
+* White 1440px content frame and horizontal breadcrumbs for the relying party views on the FIDES child theme.
+* Form section titles are H2.
+* Related use cases, issuers and Learn links only point to pages that exist on this site.
+* The pilot overview shows the enclosed introduction of the shortcode.
+* The old /community-tools/relying-party-catalog/ address redirects to the overview, and record addresses without a trailing slash redirect.
+* The record helper page stays out of search results and sitemaps.
+* Requires fides-community-tools-tiles 1.13.79 or newer for the pilot views.
+* Keep old #id deep links and old ?sector= values working.
+* Open the overview, not a 404, for ?rp=org:… links from use-case records.
+* Keep the sign-in and small-screen notices on the content margin.
+
+= 2.9.6 =
+* Interop profile names on the relying party detail page link to Interop Profiles when that plugin is active.
 
 = 2.9.5 =
 * Sync shared catalog UI (tiles 1.13.76): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.

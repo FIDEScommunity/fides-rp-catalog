@@ -179,6 +179,12 @@ if (! class_exists('Fides_RP_Catalog_Submission_Adapter')) {
                     'remote'    => 'Remote',
                     'both'      => 'Both',
                 ),
+                'status' => array(
+                    'development' => 'Development',
+                    'beta'        => 'Beta',
+                    'live'        => 'Live',
+                    'deprecated'  => 'Deprecated',
+                ),
                 'vcFormat' => array(
                     'sd_jwt_vc'          => 'SD-JWT VC',
                     'mdoc'               => 'ISO mDoc',

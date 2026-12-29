@@ -39,6 +39,20 @@
     acceptedCredentialRefs: [],
   };
 
+  const ui = config.ui && typeof config.ui === "object" ? config.ui : {};
+
+  function t(text) {
+    return Object.prototype.hasOwnProperty.call(ui, text) ? String(ui[text]) : text;
+  }
+
+  function format(pattern) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    let index = 0;
+    return t(pattern).replace(/%s/g, function () {
+      return args[index++] == null ? "" : String(args[index - 1]);
+    });
+  }
+
   function escapeHtml(value) {
     return String(value || "")
       .replace(/&/g, "&amp;")
@@ -52,7 +66,7 @@
     const counterEl = root.querySelector("#fides-rp-description-counter");
     if (!descEl || !counterEl) return;
     const len = String(descEl.value || "").length;
-    counterEl.textContent = `${len.toLocaleString("en-US")} / ${RP_DESC_MAX.toLocaleString("en-US")} characters`;
+    counterEl.textContent = format("%s / %s characters", len.toLocaleString(config.numberLocale || "en-US"), RP_DESC_MAX.toLocaleString(config.numberLocale || "en-US"));
     counterEl.classList.toggle("fides-description-counter--over", len > RP_DESC_MAX);
   }
 
@@ -126,21 +140,38 @@
       .join("");
   }
 
-  function accordionSection(title, intro, bodyHtml) {
-    const introHtml = intro ? `<p class="fides-form-section-intro">${escapeHtml(intro)}</p>` : "";
+  const overviewUrl = String(config.overviewUrl || config.backHref || "").trim();
+  const explorerUrl = String(config.explorerUrl || "").trim();
+  const recordUrlBase = String(config.recordUrlBase || "").replace(/\/?$/, "/");
+  const pageTitle = String(config.pageTitle || (mode === "update" ? "Update relying party" : "Add a relying party")).trim();
+  const pageLead = String(config.pageLead || (mode === "update"
+    ? "Propose changes to an existing catalog listing. Every change is reviewed before publication."
+    : "Submit a new relying party for review before it appears in the catalog.")).trim();
+  const backHref = String(config.backHref || overviewUrl).trim();
+  const backLabel = "Back to Relying Parties";
+  const crumbsHtml = explorerUrl && overviewUrl
+    ? `<nav class="fides-ph__crumbs fides-cxf-crumbs" aria-label="${escapeHtml(t("Breadcrumb"))}"><ol><li><a href="${escapeHtml(explorerUrl)}">${escapeHtml(t("Ecosystem Explorer"))}</a></li><li><a href="${escapeHtml(overviewUrl)}">${escapeHtml(t("Relying Parties"))}</a></li><li><span aria-current="page">${escapeHtml(pageTitle)}</span></li></ol></nav>`
+    : "";
+  const contactHtml = contactEmail
+    ? `<div class="fides-form-row">
+        <label for="fides-rp-contact">${escapeHtml(t("Contact email *"))}</label>
+        ${helpHtml("contactEmail")}
+        <input id="fides-rp-contact" class="fides-input-locked" type="email" value="${escapeHtml(contactEmail)}"
+          readonly aria-readonly="true" tabindex="-1" />
+      </div>`
+    : `<p class="fides-form-message is-error">${escapeHtml(t("Your WordPress profile must have a valid email address before you can submit."))}</p>`;
+
+  function formSection(key, title, summary, bodyHtml, open) {
     return `
-      <details class="fides-form-section fides-form-accordion">
-        <summary class="fides-form-accordion-summary">
-          <span class="fides-form-accordion-heading">
-            <span class="fides-form-section-title">${escapeHtml(title)}</span>
-            <span class="fides-form-accordion-badge">Optional</span>
-          </span>
+      <details class="fides-form-section fides-form-accordion fides-cxf-section" id="fides-cxf-section-${key}" data-cxf-section="${key}"${open ? " open" : ""}>
+        <summary class="fides-form-accordion-summary fides-cxf-section__summary">
+          <div class="fides-cxf-section__heading">
+            <h2 class="fides-form-section-title fides-cxf-section__title" id="fides-cxf-section-${key}-title">${escapeHtml(title)}</h2>
+            <span class="fides-cxf-section__summary-text">${escapeHtml(summary)}</span>
+          </div>
           <span class="fides-form-accordion-chevron" aria-hidden="true"></span>
         </summary>
-        <div class="fides-form-accordion-panel">
-          ${introHtml}
-          <div class="fides-form-section-body">${bodyHtml}</div>
-        </div>
+        <div class="fides-form-accordion-panel fides-cxf-section__panel">${bodyHtml}</div>
       </details>`;
   }
 
@@ -148,23 +179,25 @@
     return `
       <div id="fides-rp-org-picker" class="fides-form-section-body fides-org-update-picker-body">
         <div id="fides-rp-org-search-block" class="fides-linked-field">
-          <label for="fides-rp-org-search">Organization *</label>
+          <label for="fides-rp-org-search">${escapeHtml(t("Organization *"))}</label>
           ${helpHtml("orgSearch")}
           <div class="fides-linked-inputs">
-            <input id="fides-rp-org-search" type="text" autocomplete="off" placeholder="Start typing organization name…" />
+            <input id="fides-rp-org-search" type="text" autocomplete="off" placeholder="${escapeHtml(t("Start typing organization name…"))}" />
           </div>
           <div class="fides-lookup-panel">
             <p id="fides-rp-org-hint" class="fides-lookup-hint" hidden></p>
             <ul id="fides-rp-org-results" class="fides-lookup-results" role="listbox" aria-label="Organization search results"></ul>
           </div>
         </div>
-        <div id="fides-rp-org-banner" class="fides-update-banner-row" hidden>
+        <div id="fides-rp-org-banner" class="fides-update-banner-row fides-cxf-editing" hidden>
           <div class="fides-update-banner">
-            <span class="fides-update-banner-label">Organization:</span>
+            <span class="fides-update-banner-label">${escapeHtml(t("Organization:"))}</span>
             <strong id="fides-rp-org-name"></strong>
             <code id="fides-rp-org-id-display"></code>
           </div>
-          <button type="button" class="fides-secondary-btn" id="fides-rp-org-change">Choose different</button>
+          <div class="fides-cxf-editing__actions">
+            <button type="button" class="fides-secondary-btn" id="fides-rp-org-change">${escapeHtml(t("Choose different"))}</button>
+          </div>
         </div>
       </div>`;
   }
@@ -175,24 +208,25 @@
     const interactionModes = enumList("interactionMode");
     const readinessLabels = enumLabelList("readiness");
     const interactionLabels = enumLabelList("interactionMode");
+    const statusLabels = enumLabelList("status");
     return `
       <div class="fides-form-section-body fides-rp-fields" hidden>
         <input type="hidden" id="fides-rp-org-id" name="orgId" value="" />
         <div class="fides-form-grid fides-form-grid-pair">
           <div class="fides-form-row">
-            <label for="fides-rp-name">Relying party name *</label>
+            <label for="fides-rp-name">${escapeHtml(t("Relying party name *"))}</label>
             ${helpHtml("name")}
             <input id="fides-rp-name" name="name" type="text" required maxlength="200" />
           </div>
           <div class="fides-form-row">
-            <label for="fides-rp-id">RP id *</label>
+            <label for="fides-rp-id">${escapeHtml(t("RP id *"))}</label>
             ${helpHtml("id")}
             <input id="fides-rp-id" name="id" type="text" required maxlength="80" pattern="[a-z0-9-]+" ${mode === "update" ? 'readonly aria-readonly="true"' : ""} />
           </div>
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
           <div class="fides-form-row">
-            <label for="fides-rp-readiness">Readiness *</label>
+            <label for="fides-rp-readiness">${escapeHtml(t("Readiness *"))}</label>
             ${helpHtml("readiness")}
             <select id="fides-rp-readiness" name="readiness" required>
               <option value="">—</option>
@@ -200,7 +234,7 @@
             </select>
           </div>
           <div class="fides-form-row">
-            <label for="fides-rp-country">Country *</label>
+            <label for="fides-rp-country">${escapeHtml(t("Country *"))}</label>
             ${helpHtml("country")}
             <select id="fides-rp-country" name="country" required>
               <option value="">—</option>
@@ -210,7 +244,7 @@
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
           <div class="fides-form-row">
-            <label for="fides-rp-interaction-mode">Interaction mode *</label>
+            <label for="fides-rp-interaction-mode">${escapeHtml(t("Interaction mode *"))}</label>
             ${helpHtml("interactionMode")}
             <select id="fides-rp-interaction-mode" name="interactionMode" required>
               <option value="">—</option>
@@ -218,76 +252,54 @@
             </select>
           </div>
           <div class="fides-form-row">
-            <label for="fides-rp-status">Status</label>
+            <label for="fides-rp-status">${escapeHtml(t("Status"))}</label>
             ${helpHtml("status")}
             <select id="fides-rp-status" name="status">
               <option value="">—</option>
-              ${statuses.map((value) => labeledOption(value, {}, "")).join("")}
+              ${statuses.map((value) => labeledOption(value, statusLabels, "")).join("")}
             </select>
           </div>
         </div>
         <div class="fides-form-row">
-          <label for="fides-rp-description">Description</label>
+          <label for="fides-rp-description">${escapeHtml(t("Description"))}</label>
           ${helpHtml("description")}
-          <textarea id="fides-rp-description" name="description" maxlength="${RP_DESC_MAX}" rows="5" placeholder="Brief description of the verifier and its use case."></textarea>
+          <textarea id="fides-rp-description" name="description" maxlength="${RP_DESC_MAX}" rows="5" placeholder="${escapeHtml(t("Brief description of the verifier and its use case."))}"></textarea>
           <div class="fides-field-meta">
-            <p class="fides-description-limit-notice" id="fides-rp-description-limit-notice">Maximum ${RP_DESC_MAX.toLocaleString("en-US")} characters in the published catalog description.</p>
+            <p class="fides-description-limit-notice" id="fides-rp-description-limit-notice">${escapeHtml(format("Maximum %s characters in the published catalog description.", RP_DESC_MAX.toLocaleString(config.numberLocale || "en-US")))}</p>
             <p class="fides-description-counter" id="fides-rp-description-counter" aria-live="polite"></p>
           </div>
         </div>
         <div class="fides-form-grid fides-form-grid-pair">
           <div class="fides-form-row">
-            <label for="fides-rp-logo">Logo URL</label>
+            <label for="fides-rp-logo">${escapeHtml(t("Logo URL"))}</label>
             ${helpHtml("logo")}
             <input id="fides-rp-logo" name="logo" type="url" placeholder="https://…/logo.png" />
           </div>
           <div class="fides-form-row">
-            <label for="fides-rp-website">Website</label>
+            <label for="fides-rp-website">${escapeHtml(t("Website"))}</label>
             ${helpHtml("website")}
             <input id="fides-rp-website" name="website" type="url" placeholder="https://…" />
           </div>
         </div>
-        <div class="fides-form-row">
-          <span class="fides-form-label" id="fides-rp-vc-format-label">VC formats</span>
-          ${helpHtml("vcFormat")}
-          <div class="fides-form-choices" role="group" aria-labelledby="fides-rp-vc-format-label">
-            ${checkboxGroupHtml("vcFormat", enumList("vcFormat"), enumLabelList("vcFormat"))}
-          </div>
-        </div>
         <div id="fides-rp-link-fields" class="fides-form-section-body"></div>
-        <div class="fides-form-row">
-          <span class="fides-form-label" id="fides-rp-interop-label">Interop profiles</span>
-          ${helpHtml("interoperabilityProfiles")}
-          <div class="fides-form-choices" role="group" aria-labelledby="fides-rp-interop-label">
-            ${checkboxGroupHtml("interoperabilityProfiles", enumList("interoperabilityProfiles"), {})}
-          </div>
-        </div>
-        ${
-          contactEmail
-            ? `<div class="fides-form-row">
-          <label for="fides-rp-contact">Contact email *</label>
-          ${helpHtml("contactEmail")}
-          <input id="fides-rp-contact" class="fides-input-locked" type="email" value="${escapeHtml(contactEmail)}" readonly aria-readonly="true" tabindex="-1" />
-        </div>`
-            : `<p class="fides-form-message is-error">Your WordPress profile must have a valid email address before you can submit.</p>`
-        }
       </div>`;
   }
 
   function formMediaSectionHtml() {
-    return accordionSection(
+    return formSection(
+      "media",
       "Media",
-      "Visuals shown on your public relying party listing — add cover images and optional demo videos.",
+      "Cover images and optional demo videos.",
       `
-        <div class="fides-media-section-body">
+        <div class="fides-form-section-body fides-media-section-body">
           <div class="fides-form-grid fides-media-grid">
             <div class="fides-media-col">
-              <label>Cover images</label>
+              <label>${escapeHtml(t("Cover images"))}</label>
               <p class="fides-help fides-media-col-help">${escapeHtml(helpText("mediaImages") || "Screenshot or product image URLs.")}</p>
               <div id="fides-rp-image-rows" class="fides-media-rows" aria-live="polite"></div>
             </div>
             <div class="fides-media-col">
-              <label>Demo videos</label>
+              <label>${escapeHtml(t("Demo videos"))}</label>
               <p class="fides-help fides-media-col-help">${escapeHtml(helpText("mediaVideos") || "YouTube or Vimeo links to demos.")}</p>
               <div id="fides-rp-video-rows" class="fides-media-rows" aria-live="polite"></div>
             </div>
@@ -300,97 +312,146 @@
   function formOptionalSectionsHtml() {
     return `
       ${formMediaSectionHtml()}
-      ${accordionSection(
+      ${formSection(
+        "protocols",
         "Protocols & credentials",
-        "Presentation protocols and additional accepted credential metadata.",
+        "Credential formats, presentation protocols and interop profiles.",
         `
-          <div class="fides-form-row">
-            <span class="fides-form-label" id="fides-rp-presentation-label">Presentation protocols</span>
-            ${helpHtml("presentationProtocols")}
-            <div class="fides-form-choices" role="group" aria-labelledby="fides-rp-presentation-label">
-              ${checkboxGroupHtml("presentationProtocols", enumList("presentationProtocols"), {})}
+          <div class="fides-form-section-body">
+            <div class="fides-form-row">
+              <span class="fides-form-label" id="fides-rp-vc-format-label">VC formats</span>
+              ${helpHtml("vcFormat")}
+              <div class="fides-form-choices" role="group" aria-labelledby="fides-rp-vc-format-label">
+                ${checkboxGroupHtml("vcFormat", enumList("vcFormat"), enumLabelList("vcFormat"))}
+              </div>
             </div>
-          </div>
-          <div class="fides-form-row">
-            <label for="fides-rp-features">Features</label>
-            ${helpHtml("features")}
-            <input id="fides-rp-features" name="features" type="text" placeholder="Age verification, selective disclosure" />
+            <div class="fides-form-row">
+              <span class="fides-form-label" id="fides-rp-presentation-label">${escapeHtml(t("Presentation protocols"))}</span>
+              ${helpHtml("presentationProtocols")}
+              <div class="fides-form-choices" role="group" aria-labelledby="fides-rp-presentation-label">
+                ${checkboxGroupHtml("presentationProtocols", enumList("presentationProtocols"), {})}
+              </div>
+            </div>
+            <div class="fides-form-row">
+              <span class="fides-form-label" id="fides-rp-interop-label">${escapeHtml(t("Interop profiles"))}</span>
+              ${helpHtml("interoperabilityProfiles")}
+              <div class="fides-form-choices" role="group" aria-labelledby="fides-rp-interop-label">
+                ${checkboxGroupHtml("interoperabilityProfiles", enumList("interoperabilityProfiles"), {})}
+              </div>
+            </div>
+            <div class="fides-form-row">
+              <label for="fides-rp-features">${escapeHtml(t("Features"))}</label>
+              ${helpHtml("features")}
+              <input id="fides-rp-features" name="features" type="text" placeholder="Age verification, selective disclosure" />
+            </div>
           </div>`
       )}
-      ${accordionSection(
+      ${formSection(
+        "links",
         "Links & documentation",
         "Optional URLs shown on the public catalog detail page.",
         `
-          <div class="fides-form-grid fides-form-grid-pair">
-            <div class="fides-form-row">
-              <label for="fides-rp-documentation">Documentation</label>
-              ${helpHtml("documentation")}
-              <input id="fides-rp-documentation" name="documentation" type="url" placeholder="https://…" />
+          <div class="fides-form-section-body">
+            <div class="fides-form-grid fides-form-grid-pair">
+              <div class="fides-form-row">
+                <label for="fides-rp-documentation">${escapeHtml(t("Documentation"))}</label>
+                ${helpHtml("documentation")}
+                <input id="fides-rp-documentation" name="documentation" type="url" placeholder="https://…" />
+              </div>
+              <div class="fides-form-row">
+                <label for="fides-rp-test-credentials">${escapeHtml(t("Test credentials"))}</label>
+                ${helpHtml("testCredentials")}
+                <input id="fides-rp-test-credentials" name="testCredentials" type="url" placeholder="https://…" />
+              </div>
             </div>
             <div class="fides-form-row">
-              <label for="fides-rp-test-credentials">Test credentials</label>
-              ${helpHtml("testCredentials")}
-              <input id="fides-rp-test-credentials" name="testCredentials" type="url" placeholder="https://…" />
+              <label for="fides-rp-api-endpoint">${escapeHtml(t("API endpoint"))}</label>
+              ${helpHtml("apiEndpoint")}
+              <input id="fides-rp-api-endpoint" name="apiEndpoint" type="url" placeholder="https://…" />
             </div>
-          </div>
-          <div class="fides-form-row">
-            <label for="fides-rp-api-endpoint">API endpoint</label>
-            ${helpHtml("apiEndpoint")}
-            <input id="fides-rp-api-endpoint" name="apiEndpoint" type="url" placeholder="https://…" />
           </div>`
       )}`;
   }
 
-  const sectionTitle = mode === "update" ? "Suggest a relying party update" : "Submit a relying party";
   const sectionIntroHtml = sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : "";
-
-  root.innerHTML = `
-    <section class="fides-use-case-card">
-      <form id="fides-rp-form" class="fides-use-case-form fides-rp-form" novalidate>
-        <section class="fides-form-section fides-form-section-first" aria-labelledby="fides-rp-section-title">
-          <div class="fides-form-accordion-heading">
-            <h3 id="fides-rp-section-title" class="fides-form-section-title">${escapeHtml(sectionTitle)}</h3>
-          </div>
-          ${sectionIntroHtml}
-          ${
-            mode === "update"
-              ? `<div id="fides-rp-update-picker" class="fides-form-section-body fides-org-update-picker-body">
+  const updatePickerHtml = `<div id="fides-rp-update-picker" class="fides-cxf-picker fides-form-section-body fides-org-update-picker-body">
             <div id="fides-rp-search-block" class="fides-linked-field">
-              <label for="fides-rp-search">Find relying party *</label>
+              <h2 class="fides-cxf-picker__title">${escapeHtml(t("Find a relying party"))}</h2>
+              <p class="fides-form-section-intro">${escapeHtml(t("Find the relying party you want to update. You can review its current catalog information before submitting your proposal."))}</p>
+              <label for="fides-rp-search">${escapeHtml(t("Find relying party *"))}</label>
               ${helpHtml("rpSearch")}
               <div class="fides-linked-inputs">
-                <input id="fides-rp-search" type="text" autocomplete="off" placeholder="Start typing…" />
+                <input id="fides-rp-search" type="text" autocomplete="off" placeholder="${escapeHtml(t("Start typing…"))}" />
               </div>
               <div class="fides-lookup-panel">
                 <p id="fides-rp-lookup-hint" class="fides-lookup-hint" hidden></p>
-                <ul id="fides-rp-lookup-results" class="fides-lookup-results" role="listbox" aria-label="Search results"></ul>
+                <ul id="fides-rp-lookup-results" class="fides-lookup-results" role="listbox" aria-label="${escapeHtml(t("Search results"))}"></ul>
               </div>
             </div>
-            <div id="fides-rp-update-banner" class="fides-update-banner-row" hidden>
+            <div id="fides-rp-update-banner" class="fides-update-banner-row fides-cxf-editing" hidden>
               <div class="fides-update-banner">
-                <span class="fides-update-banner-label">Updating:</span>
+                <span class="fides-update-banner-label">${escapeHtml(t("Editing"))}</span>
                 <strong id="fides-rp-update-name"></strong>
                 <code id="fides-rp-update-id"></code>
               </div>
-              <button type="button" class="fides-secondary-btn" id="fides-rp-change">Choose different</button>
+              <div class="fides-cxf-editing__actions">
+                <a id="fides-cxf-listing-link" class="fides-cxf-link" href="#" target="_blank" rel="noopener" hidden>${escapeHtml(t("View current listing"))}<span class="fides-cxf-visually-hidden"> ${escapeHtml(t("(opens in a new tab)"))}</span></a>
+                <button type="button" class="fides-secondary-btn" id="fides-rp-change">${escapeHtml(t("Choose different"))}</button>
+              </div>
             </div>
-          </div>`
-              : formOrgPickerHtml()
-          }
-          ${formCoreFieldsHtml()}
-        </section>
-        <div class="fides-rp-optional-sections" hidden>${formOptionalSectionsHtml()}</div>
-        <div id="fides-rp-submit-block" class="fides-org-submit-block" hidden>
-          <div class="fides-consent">
-            <label><input type="checkbox" name="consentPublish" required /> I confirm this information may be published *</label>
-          </div>
-          <div class="fides-form-actions">
-            <button type="submit">${mode === "update" ? "Submit update proposal" : "Submit relying party"}</button>
+          </div>`;
+
+  root.classList.add("fides-cxf", `fides-cxf--${mode}`);
+  root.innerHTML = `
+    <div class="fides-cxf-small" role="note">
+      <h1 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h1>
+      <p>${escapeHtml(t("Adding and updating a relying party works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue."))}</p>
+      ${backHref ? `<p><a href="${escapeHtml(backHref)}">${escapeHtml(t(backLabel))}</a></p>` : ""}
+    </div>
+    <div class="fides-cxf-page">
+      <div class="fides-cxf-top">
+        ${backHref ? `<p class="fides-cxf-back"><a href="${escapeHtml(backHref)}">${escapeHtml(t(backLabel))}</a></p>` : ""}
+        ${crumbsHtml}
+      </div>
+      <header class="fides-cxf-intro">
+        <h1 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h1>
+        <p class="fides-cxf-intro__lead">${escapeHtml(pageLead)}</p>
+      </header>
+      <form id="fides-rp-form" class="fides-use-case-form fides-rp-form" novalidate>
+        ${mode === "update" ? updatePickerHtml : ""}
+        <div class="fides-cxf-layout">
+          <nav class="fides-cxf-nav" aria-label="Form sections">
+            <ul>
+              <li><a href="#fides-cxf-section-overview" class="fides-cxf-nav__link" data-cxf-nav="overview">${escapeHtml(t("Overview"))}</a></li>
+              <li data-cxf-optional><a href="#fides-cxf-section-media" class="fides-cxf-nav__link" data-cxf-nav="media">${escapeHtml(t("Media"))}</a></li>
+              <li data-cxf-optional><a href="#fides-cxf-section-protocols" class="fides-cxf-nav__link" data-cxf-nav="protocols">${escapeHtml(t("Protocols & credentials"))}</a></li>
+              <li data-cxf-optional><a href="#fides-cxf-section-links" class="fides-cxf-nav__link" data-cxf-nav="links">${escapeHtml(t("Links & documentation"))}</a></li>
+            </ul>
+          </nav>
+          <div class="fides-cxf-main">
+            <section class="fides-form-section fides-cxf-section fides-cxf-section--static" id="fides-cxf-section-overview" data-cxf-section="overview" aria-labelledby="fides-cxf-section-overview-title">
+              <h2 class="fides-form-section-title fides-cxf-section__title fides-cxf-overview__title" id="fides-cxf-section-overview-title" tabindex="-1">${escapeHtml(t("Overview"))}</h2>
+              <p class="fides-cxf-required">${escapeHtml(t("Fields marked * are required."))}</p>
+              ${mode === "create" ? sectionIntroHtml : ""}
+              ${mode === "create" ? formOrgPickerHtml() : ""}
+              ${formCoreFieldsHtml()}
+            </section>
+            <div class="fides-rp-optional-sections" hidden>${formOptionalSectionsHtml()}</div>
+            <div id="fides-rp-submit-block" class="fides-org-submit-block fides-cxf-submit" hidden>
+              ${contactHtml}
+              <div class="fides-consent">
+                <label><input type="checkbox" name="consentPublish" required /> ${escapeHtml(t("I confirm this information may be published *"))}</label>
+              </div>
+              <div class="fides-form-actions fides-cxf-actions">
+                ${backHref ? `<a class="fides-cxf-cancel" href="${escapeHtml(backHref)}">${escapeHtml(t("Cancel"))}</a>` : ""}
+                <button type="submit">${escapeHtml(mode === "update" ? t("Submit update proposal") : t("Submit relying party"))}</button>
+              </div>
+            </div>
+            <p id="fides-rp-form-message" class="fides-form-message" aria-live="polite"></p>
           </div>
         </div>
-        <p id="fides-rp-form-message" class="fides-form-message" aria-live="polite"></p>
       </form>
-    </section>
+    </div>
   `;
 
   const form = root.querySelector("#fides-rp-form");
@@ -452,16 +513,16 @@
         const canAdd = imageRowsState.length < max;
         let rowAction = "";
         if (isLast && canAdd) {
-          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-add-image="1">Add</button>`;
+          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-add-image="1">${escapeHtml(t("Add"))}</button>`;
         } else if (!isLast || imageRowsState.length > 1) {
-          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-remove-image="${index}" aria-label="Remove image">Remove</button>`;
+          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-remove-image="${index}" aria-label="${escapeHtml(t("Remove image"))}">${escapeHtml(t("Remove"))}</button>`;
         }
         return `
           <div class="fides-media-row" data-image-index="${index}">
             <div class="fides-media-inputs fides-media-inputs--image">
               <input type="url" class="fides-media-url-input" data-image-url="${index}" value="${escapeHtml(entry.url || "")}" placeholder="https://…" inputmode="url" autocomplete="url" />
               <label class="fides-secondary-btn fides-media-action-btn fides-upload-btn">
-                Upload
+                ${escapeHtml(t("Upload"))}
                 <input type="file" data-image-file="${index}" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
               </label>
               ${rowAction}
@@ -486,9 +547,9 @@
         const canAdd = videoRowsState.length < max;
         let rowAction = "";
         if (isLast && canAdd) {
-          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-add-video="1">Add</button>`;
+          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-add-video="1">${escapeHtml(t("Add"))}</button>`;
         } else if (!isLast || videoRowsState.length > 1) {
-          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-remove-video="${index}" aria-label="Remove video">Remove</button>`;
+          rowAction = `<button type="button" class="fides-secondary-btn fides-media-action-btn" data-remove-video="${index}" aria-label="${escapeHtml(t("Remove video"))}">${escapeHtml(t("Remove"))}</button>`;
         }
         return `
           <div class="fides-media-row" data-video-index="${index}">
@@ -523,10 +584,10 @@
 
   async function uploadImageFile(file, rowIndex) {
     if (!file || !apiBase) {
-      setImageUploadStatus("Missing API configuration.");
+      setImageUploadStatus(t("Missing API configuration."));
       return;
     }
-    setImageUploadStatus("Uploading…");
+    setImageUploadStatus(t("Uploading…"));
     const formData = new FormData();
     formData.append("file", file);
     const headers = {};
@@ -540,21 +601,21 @@
       });
       const json = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setImageUploadStatus(json.message || "Image upload failed.");
+        setImageUploadStatus(json.message || t("Image upload failed."));
         return;
       }
       const url = json.url ? String(json.url) : "";
       if (!url) {
-        setImageUploadStatus("Upload succeeded but no URL was returned.");
+        setImageUploadStatus(t("Upload succeeded but no URL was returned."));
         return;
       }
       if (imageRowsState[rowIndex]) {
         imageRowsState[rowIndex].url = url;
       }
       renderImageRows();
-      setImageUploadStatus("Image uploaded.");
+      setImageUploadStatus(t("Image uploaded."));
     } catch (_err) {
-      setImageUploadStatus("Image upload failed due to a network error.");
+      setImageUploadStatus(t("Image upload failed due to a network error."));
     }
   }
 
@@ -636,10 +697,17 @@
     messageEl.className = `fides-form-message ${type ? `is-${type}` : ""}`.trim();
   }
 
+  function recordUrl(id) {
+    const value = String(id || "").trim();
+    if (!recordUrlBase || !/^[a-z0-9-]+$/.test(value)) return "";
+    return `${recordUrlBase}${encodeURIComponent(value)}/`;
+  }
+
   function revealFields(visible) {
     if (fieldsWrap) fieldsWrap.hidden = !visible;
     if (optionalSections) optionalSections.hidden = !visible;
     if (submitBlock) submitBlock.hidden = !visible;
+    root.classList.toggle("fides-cxf--revealed", Boolean(visible));
   }
 
   function submissionItemUrl(rpId) {
@@ -795,8 +863,8 @@
   }
 
   const linkFieldConfigs = [
-    { key: "supportedWallets", label: "Supported wallets", lookupType: "wallet", helpKey: "supportedWallets" },
-    { key: "acceptedCredentialRefs", label: "Accepted credentials", lookupType: "credential", helpKey: "acceptedCredentialRefs" },
+    { key: "supportedWallets", label: t("Supported wallets"), lookupType: "wallet", helpKey: "supportedWallets" },
+    { key: "acceptedCredentialRefs", label: t("Accepted credentials"), lookupType: "credential", helpKey: "acceptedCredentialRefs" },
   ];
   linkFieldConfigs.forEach(addLinkField);
 
@@ -1037,26 +1105,37 @@
     if (!hasSelection) {
       if (updateNameEl) updateNameEl.textContent = "";
       if (updateIdEl) updateIdEl.textContent = "";
+      const listingLink = root.querySelector("#fides-cxf-listing-link");
+      if (listingLink) {
+        listingLink.hidden = true;
+        listingLink.href = "#";
+      }
       return;
     }
     if (updateNameEl) updateNameEl.textContent = selectedRpLabel || selectedRpId;
     if (updateIdEl) updateIdEl.textContent = selectedRpId;
+    const listingLink = root.querySelector("#fides-cxf-listing-link");
+    if (listingLink) {
+      const href = recordUrl(selectedRpId);
+      listingLink.hidden = !href;
+      listingLink.href = href || "#";
+    }
   }
 
   async function loadItemPayload(rpId) {
     const url = submissionItemUrl(rpId);
     if (!url) {
-      setMessage("Invalid relying party id.", "error");
+      setMessage(t("Invalid relying party id."), "error");
       return;
     }
-    setMessage("Loading relying party details…", "");
+    setMessage(t("Loading relying party details…"), "");
     const headers = {};
     if (restNonce) headers["X-WP-Nonce"] = restNonce;
     try {
       const response = await fetch(url, { credentials: "same-origin", headers });
       const json = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setMessage(json.message || "Could not load relying party details.", "error");
+        setMessage(json.message || t("Could not load relying party details."), "error");
         return;
       }
       fillForm(json.payload || {});
@@ -1064,7 +1143,7 @@
       revealFields(true);
       setMessage("", "");
     } catch {
-      setMessage("Could not load relying party details due to a network error.", "error");
+      setMessage(t("Could not load relying party details due to a network error."), "error");
     }
   }
 
@@ -1155,46 +1234,46 @@
       }
       const payload = buildPayload();
       if (!payload.orgId) {
-        setMessage("Select an organization.", "error");
+        setMessage(t("Select an organization."), "error");
         return;
       }
       if (!payload.id || !/^[a-z0-9-]+$/.test(payload.id)) {
-        setMessage("Enter a valid RP id.", "error");
+        setMessage(t("Enter a valid RP id."), "error");
         return;
       }
       if (!payload.name) {
-        setMessage("Name is required.", "error");
+        setMessage(t("Name is required."), "error");
         return;
       }
       if (!payload.readiness) {
-        setMessage("Select a readiness level.", "error");
+        setMessage(t("Select a readiness level."), "error");
         return;
       }
       if (!payload.country) {
-        setMessage("Select a country.", "error");
+        setMessage(t("Select a country."), "error");
         return;
       }
       if (!payload.interactionMode) {
-        setMessage("Select an interaction mode.", "error");
+        setMessage(t("Select an interaction mode."), "error");
         return;
       }
       if (!contactEmail) {
-        setMessage("Your WordPress profile must have a valid email address before submitting.", "error");
+        setMessage(t("Your WordPress profile must have a valid email address before submitting."), "error");
         return;
       }
       if (payload.description && payload.description.length > RP_DESC_MAX) {
-        setMessage(`Description must be at most ${RP_DESC_MAX.toLocaleString("en-US")} characters.`, "error");
+        setMessage(format("Description must be at most %s characters.", RP_DESC_MAX.toLocaleString(config.numberLocale || "en-US")), "error");
         return;
       }
 
       const url =
         mode === "update" ? submissionItemUrl(selectedRpId || payload.id) : `${apiBase}/submissions/rp`;
       if (!url) {
-        setMessage("Invalid submission target.", "error");
+        setMessage(t("Invalid submission target."), "error");
         return;
       }
 
-      setMessage("Submitting…", "");
+      setMessage(t("Submitting…"), "");
       const headers = { "Content-Type": "application/json" };
       if (restNonce) headers["X-WP-Nonce"] = restNonce;
       try {
@@ -1206,36 +1285,25 @@
         });
         const json = await response.json().catch(() => ({}));
         if (!response.ok) {
-          setMessage(json.message || "Submission failed.", "error");
+          setMessage(json.message || t("Submission failed."), "error");
           return;
         }
-        const ref = json.itemId || json.id || payload.id;
         setMessage(
           mode === "update"
-            ? `Update proposal received${ref ? ` for ${ref}` : ""}. It will be reviewed before publication.`
-            : `Submission received${ref ? ` (${ref})` : ""}. It will be reviewed before publication.`,
+            ? "Update proposal received. It will be reviewed before publication."
+            : "Submission received. It will be reviewed before publication.",
           "success"
         );
-        if (mode === "create") {
-          form.reset();
-          updateRpDescriptionCounter();
-          selectedOrgId = "";
-          selectedOrgLabel = "";
-          linkState.supportedWallets = [];
-          linkState.acceptedCredentialRefs = [];
-          linkFieldConfigs.forEach((cfg) => {
-            if (typeof cfg.refreshChips === "function") cfg.refreshChips();
-          });
-          setMediaRowsFromUrls([], []);
-          showOrgSelectionUi();
-        } else {
-          selectedRpId = "";
-          selectedRpLabel = "";
-          revealFields(false);
-          showUpdateSelectionUi();
-        }
+        if (fieldsWrap) fieldsWrap.hidden = true;
+        if (optionalSections) optionalSections.hidden = true;
+        if (submitBlock) submitBlock.hidden = true;
+        const orgPicker = root.querySelector("#fides-rp-org-picker");
+        const updatePicker = root.querySelector("#fides-rp-update-picker");
+        if (orgPicker) orgPicker.hidden = true;
+        if (updatePicker) updatePicker.hidden = true;
+        root.classList.remove("fides-cxf--revealed");
       } catch {
-        setMessage("Submission failed due to a network error.", "error");
+        setMessage(t("Submission failed due to a network error."), "error");
       }
     });
   }
@@ -1255,6 +1323,45 @@
         /* try fallback */
       }
     }
+  }
+
+  const navLinks = Array.from(root.querySelectorAll("[data-cxf-nav]"));
+  let navLockUntil = 0;
+  function setCurrentNav(key) {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("data-cxf-nav") === key) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  if (navLinks[0]) setCurrentNav(navLinks[0].getAttribute("data-cxf-nav"));
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const key = link.getAttribute("data-cxf-nav");
+      const target = root.querySelector(`#fides-cxf-section-${key}`);
+      if (!target) return;
+      event.preventDefault();
+      navLockUntil = Date.now() + 1200;
+      setCurrentNav(key);
+      if (target instanceof HTMLDetailsElement && !target.open) target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const heading = target.querySelector(":scope > summary, .fides-cxf-overview__title");
+      if (heading instanceof HTMLElement) heading.focus({ preventScroll: true });
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < navLockUntil) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible && visible.target.getAttribute("data-cxf-section")) {
+          setCurrentNav(visible.target.getAttribute("data-cxf-section"));
+        }
+      },
+      { rootMargin: "0px 0px -60% 0px" }
+    );
+    root.querySelectorAll("[data-cxf-section]").forEach((section) => observer.observe(section));
   }
 
   loadVocabulary();

@@ -1,0 +1,260 @@
+/* Relying party CX — overview wrapping, detail specs, relation cards. */
+
+.fides-cx .fides-cx-card__title,
+.fides-cx .fides-cx-card__provider,
+.fides-cx .fides-cx-hero__title,
+.fides-cx .fides-cx-hero__provider,
+.fides-cx .fides-cx-hero__org {
+  overflow-wrap: anywhere;
+}
+
+.fides-cx-hero__org {
+  color: var(--cx-link, #164eae);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fides-cx-hero__org:hover {
+  text-decoration-thickness: 2px;
+}
+
+.fides-cx-rp-detail .fides-cx-hero__meta {
+  color: var(--cx-text, #465d7a);
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+}
+
+.fides-cx-rp-detail .fides-cx-hero__meta .fides-cx-hero__tier {
+  display: inline-flex;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.fides-rp-overview {
+  align-items: start;
+}
+
+.fides-rp-overview .fides-rp-details-panel {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.fides-cx-rp-detail .fides-cx-spec,
+.fides-cx-rp-detail .fides-cx-spec__row,
+.fides-cx-rp-detail .fides-cx-spec__row dd {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fides-cx-rp-detail .fides-cx-spec__row dd code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.fides-rp-specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .fides-rp-specs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.fides-rp-spec,
+.fides-rp-spec .fides-cx-spec__row,
+.fides-rp-spec .fides-cx-spec__row dd {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fides-rp-spec code,
+.fides-rp-spec a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.fides-rp-spec__note {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.fides-rp-spec dl + .fides-rp-spec__note {
+  margin: 10px 0 0;
+}
+
+.fides-cx-rp-detail .fides-relation-card--plain,
+.fides-cx-rp-detail .fides-relation-card--plain:hover,
+.fides-cx-rp-detail .fides-relation-card--plain:focus,
+.fides-cx-rp-detail .fides-relation-card--plain:focus-visible {
+  background: #fff !important;
+  color: inherit;
+  cursor: default;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.fides-cx-rp-detail .fides-relation-card__title,
+.fides-cx-rp-detail .fides-cx-wallet__provider {
+  overflow-wrap: anywhere;
+}
+
+.fides-cx-rp-detail .fides-issuer-subject-logo {
+  background: #EBF2FC;
+  color: #245482;
+}
+
+.fides-cx-rp-detail .fides-issuer-unlinked-logo {
+  background: #F3F5F8;
+  color: #7A8BA3;
+  border-color: #E4E9F0;
+}
+
+/* Use-case covers are landscape photos; fill the relation tile instead of shrinking to a strip. */
+.fides-cx-rp-detail .fides-cx-wallet__logo--cover img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+
+.fides-issuer-subject-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.fides-issuer-subject-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 1023.98px) {
+  .fides-cx-rp-detail .fides-cx-tabs {
+    position: sticky;
+  }
+
+  .fides-cx-rp-detail .fides-cx-tabs ul {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 12px;
+    scrollbar-width: thin;
+    padding-right: 28px;
+  }
+
+  .fides-cx-rp-detail .fides-cx-tabs a {
+    flex: 0 0 auto;
+  }
+
+  .fides-cx-rp-detail .fides-cx-tabs.is-scrollable::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 1px;
+    width: 36px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%);
+  }
+
+  .fides-cx-rp-detail .fides-cx-tabs.is-scrollable.is-scroll-end::after {
+    display: none;
+  }
+
+  .fides-rp-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .fides-cx.fides-cx-rp-detail .fides-cx-about .fides-rp-details-panel {
+    order: 2;
+  }
+
+  .fides-cx.fides-cx-rps-overview .fides-cx-learn .fides-cx-learn__list,
+  .fides-cx.fides-cx-rp-detail .fides-rp-learn .fides-cx-learn__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fides-cx.fides-cx-rps-overview .fides-cx-learn .fides-cx-learn__list li:nth-child(n + 3),
+  .fides-cx.fides-cx-rp-detail .fides-rp-learn .fides-cx-learn__list li:nth-child(n + 3) {
+    display: list-item;
+  }
+
+  .fides-rp-spec .fides-cx-spec__row,
+  .fides-rp-details-panel .fides-cx-spec__row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .fides-rp-spec .fides-cx-spec__row dd,
+  .fides-rp-details-panel .fides-cx-spec__row dd {
+    text-align: left;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .fides-cx-hero,
+  .fides-cx-actionsrow,
+  .fides-rp-specs {
+    min-width: 0;
+  }
+}
+
+/* Keep the page at the viewport width. Section tabs and the logged-in toolbar may scroll inside their own bars. */
+.fides-cx-rps-overview,
+.fides-cx-rp-detail,
+.fides-cx-rps-overview .fides-cx__page,
+.fides-cx-rp-detail .fides-cx__page,
+.fides-cx-rp-detail .fides-cx-tabs,
+.fides-cx-actionsrow,
+.fides-cx-hero,
+.fides-cx-toolbar,
+.fides-cx-controls,
+.fides-cx-mobilebar,
+.fides-cx-results {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fides-cx-rp-detail .fides-cx-tabs ul {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fides-cx-actionsrow {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 782px) {
+  html #wpadminbar {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .fides-ds .fides-ds-site-header__bar,
+  .fides-ds .fides-ds-site-header__actions {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .fides-ds .fides-ds-site-header__actions {
+    gap: 8px;
+  }
+}
