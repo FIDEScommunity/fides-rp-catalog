@@ -1306,6 +1306,11 @@ trait Fides_RP_CX {
             && strpos((string) $post->post_content, 'design="pilot"') !== false;
     }
 
+    /** Number of pages of the unfiltered overview; 0 when the catalog data is not available. */
+    private static function last_overview_page(): int {
+        return (int) ceil(count(self::filter_items_cx(self::items(), self::requested_state())) / self::PAGE_SIZE);
+    }
+
     private static function overview_url(): string {
         $post = get_post();
         return $post instanceof WP_Post ? (string) get_permalink($post) : '';
@@ -1370,7 +1375,7 @@ trait Fides_RP_CX {
             if ($plain === '') {
                 return $canonical_url;
             }
-            return class_exists('Fides_CX_Shell') ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM) : $plain;
+            return class_exists('Fides_CX_Shell') ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM, self::last_overview_page()) : $plain;
         }
         return $canonical_url;
     }
@@ -1519,7 +1524,7 @@ trait Fides_RP_CX {
             if ($plain === '') {
                 return null;
             }
-            $url = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM) : $plain;
+            $url = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM, self::last_overview_page()) : $plain;
             return array(
                 'url'         => $url,
                 'name'        => self::translated(self::OVERVIEW_TITLE),
@@ -1605,7 +1610,7 @@ trait Fides_RP_CX {
         if (self::on_overview_page()) {
             $plain = self::overview_url();
             $url   = ($plain !== '' && class_exists('Fides_CX_Shell'))
-                ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM)
+                ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM, self::last_overview_page())
                 : $plain;
             self::print_share_tags(self::translated(self::OVERVIEW_TITLE), self::translated(self::OVERVIEW_DESCRIPTION), $url, 'website');
         }
